@@ -316,6 +316,42 @@
     font-size: 0.88em;
   }
 
+  .plain-summary {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.92rem;
+    color: var(--ink);
+    background: #fdf8ec;
+    border: 1px solid #f0e0b0;
+    border-left: 3px solid #c99a1f;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 0 0 14px;
+  }
+  .plain-summary .plain-label {
+    font-weight: 700;
+    color: #8a6a00;
+  }
+  table.field-table td.field-plain {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: #fdf8ec;
+  }
+  table.field-table th.plain-th {
+    background: #f3e6c2;
+  }
+  p.env-plain-note {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    background: #fdf8ec;
+    border: 1px solid #f0e0b0;
+    border-left: 3px solid #c99a1f;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    margin: 0 0 20px;
+  }
+
   footer.page-foot {
     text-align: center;
     padding: 30px;
@@ -357,6 +393,11 @@
     <br><br>
     <span class="tag required">REQUIRED</span> the business must provide this for the section to be usable &nbsp;&nbsp;
     <span class="tag optional">OPTIONAL</span> the business may provide this; the section still works without it
+    <br><br>
+    <strong>In plain words:</strong> <code>text</code> = a short line of writing. <code>richtext</code> = a few sentences or a short paragraph. <code>image</code> = one photo. <code>image[]</code> = several photos, in the order you want them shown. <code>list[text]</code> = a short list of words or phrases. <code>list[object]</code> = a repeating group, like several cards or rows, each with its own small set of details. <code>link</code> = a web address, a phone number, an email, or a WhatsApp link. <code>date</code>, <code>number</code>, <code>price</code>, <code>boolean</code> (yes/no) are exactly what they sound like.
+    <br><br>
+    <span class="tag required">REQUIRED</span> in plain words: we need this from you for the section to work. &nbsp;&nbsp;
+    <span class="tag optional">OPTIONAL</span> in plain words: nice to have, but the section still works fine without it.
   </div>
 </section>
 
@@ -369,16 +410,17 @@
     <summary>1. Welcome / Hero Section <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> the first thing a visitor sees — states what the business is/offers and gives the primary action, before anything else on the page.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> send us 2-4 photos of your hotel for the top of the page, one short sentence that sums up what you offer, and your "Book Now" link. Nice to have but not required: a location tag, a short extra sentence, and a second button like "See Rooms."</p>
 
       <div class="block-title">Hero Content</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">tagline</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short line of context above the headline (e.g. the location or category).</td></tr>
-        <tr><td class="field-name">headline</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The single statement that says what this business is/offers.</td></tr>
-        <tr><td class="field-name">summary</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One to two sentences expanding on the headline (kept short — this is the first screen).</td></tr>
-        <tr><td class="field-name">images</td><td class="field-type">image[]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>One or more photos representing the business; a builder may show one or cycle through several.</td></tr>
-        <tr><td class="field-name">primary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The main action a visitor should take (booking engine, or jump to a later section).</td></tr>
-        <tr><td class="field-name">secondary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A lower-commitment action, typically an in-page jump to another section (e.g. "see rooms").</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">tagline</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short line of context above the headline (e.g. the location or category).</td><td class="field-plain">A short line above your main heading, like your location or a quick tagline.</td></tr>
+        <tr><td class="field-name">headline</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The single statement that says what this business is/offers.</td><td class="field-plain">One short sentence that sums up your hotel — shown in big text at the top of the page.</td></tr>
+        <tr><td class="field-name">summary</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One to two sentences expanding on the headline (kept short — this is the first screen).</td><td class="field-plain">One or two sentences adding a bit more detail under your main heading.</td></tr>
+        <tr><td class="field-name">images</td><td class="field-type">image[]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>One or more photos representing the business; a builder may show one or cycle through several.</td><td class="field-plain">A few photos, in the order you want them shown.</td></tr>
+        <tr><td class="field-name">primary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The main action a visitor should take (booking engine, or jump to a later section).</td><td class="field-plain">The main button — usually "Book Now" — and where it should send people (your booking page or booking engine link).</td></tr>
+        <tr><td class="field-name">secondary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A lower-commitment action, typically an in-page jump to another section (e.g. "see rooms").</td><td class="field-plain">A second, smaller button for something less urgent, like "See Rooms" or "Read Our Story."</td></tr>
       </table>
     </div>
   </details>
@@ -387,20 +429,21 @@
     <summary>2. About Section <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> build trust by introducing who runs the business and why, before asking the visitor to look at offerings or book.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> send us a few paragraphs telling your hotel's story — why it exists, its history, what makes it special. Nice to have but not required: a short standout quote line, a supporting photo, and a couple of real guest reviews.</p>
 
       <div class="block-title">Story</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Our Story").</td></tr>
-        <tr><td class="field-name">story</td><td class="field-type">richtext</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The narrative introducing the business — history, values, what makes it distinct.</td></tr>
-        <tr><td class="field-name">pull_quote</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short standout line pulled from or related to the story text.</td></tr>
-        <tr><td class="field-name">image</td><td class="field-type">image</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A supporting photo.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Our Story").</td><td class="field-plain">A short title for this part of the page.</td></tr>
+        <tr><td class="field-name">story</td><td class="field-type">richtext</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The narrative introducing the business — history, values, what makes it distinct.</td><td class="field-plain">The story of your hotel — why it exists, its history, what makes it special. A few paragraphs is perfect.</td></tr>
+        <tr><td class="field-name">pull_quote</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short standout line pulled from or related to the story text.</td><td class="field-plain">One short, memorable sentence pulled from your story — shown bigger on the page for emphasis.</td></tr>
+        <tr><td class="field-name">image</td><td class="field-type">image</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A supporting photo.</td><td class="field-plain">One photo.</td></tr>
       </table>
 
       <div class="block-title">Highlights <span class="block-note">(optional, two groups)</span></div>
       <div class="block-usage">Usage: two short bullet groups contrasting two sides of what the business offers (e.g. "Experience" vs. "Comfort") — purely optional scannable support for the story text above.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
         <tr><td class="field-name">group_1_title</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Label for the first bullet group.</td></tr>
         <tr><td class="field-name">group_1_items</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short bullet points (a few words each).</td></tr>
         <tr><td class="field-name">group_2_title</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Label for the second bullet group.</td></tr>
@@ -416,28 +459,29 @@
     <summary>3. Offering Showcase <span class="page-note">— e.g. Rooms, Services, Products</span> <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> let a visitor see and choose between the business's main bookable offerings, without leaving the page.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> send us a photo, name, and short description for each room type or offering you want listed, plus its price and a booking link. Nice to have but not required: occupancy details, amenity tags per room, and a "starting from" price.</p>
 
       <div class="block-title">Section Introduction</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Name of this group of offerings (e.g. "Rooms").</td></tr>
-        <tr><td class="field-name">summary</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One line framing what follows.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Name of this group of offerings (e.g. "Rooms").</td><td class="field-plain">A short title for this part of the page.</td></tr>
+        <tr><td class="field-name">summary</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One line framing what follows.</td><td class="field-plain">One or two sentences adding a bit more detail under your main heading.</td></tr>
       </table>
 
       <div class="block-title">Offering Entries <span class="block-note">— reused: see Shared Content Blocks → Offering Card List</span></div>
       <div class="block-usage">Usage: the core content of this section — one entry per offering. On a one-page site, every offering is described fully here; there is no separate detail page to link out to.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">items</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each item uses the Offering Card fields (see Shared Content Blocks).</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">items</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each item uses the Offering Card fields (see Shared Content Blocks).</td><td class="field-plain">The list of things to show here (e.g. your rooms, or your activities) — pulled from what you've already told us elsewhere.</td></tr>
       </table>
 
       <div class="block-title">Pre-Arrival Guest Info <span class="block-note">(optional)</span></div>
       <div class="block-usage">Usage: practical information for a guest who has already booked and is preparing to arrive — distinct from the offering descriptions above, which are written to help a visitor decide whether to book.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">directions_note</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>How to reach the property from the nearest station, airport, or landmark.</td></tr>
-        <tr><td class="field-name">weather_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A general climate/seasonal note to help a guest pack appropriately.</td></tr>
-        <tr><td class="field-name">packing_list</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short list of what to bring (e.g. "warm layers for desert nights").</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">directions_note</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>How to reach the property from the nearest station, airport, or landmark.</td><td class="field-plain">How a guest gets here from the nearest station, airport, or landmark.</td></tr>
+        <tr><td class="field-name">weather_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A general climate/seasonal note to help a guest pack appropriately.</td><td class="field-plain">A short note on the weather/season, so guests know what to pack.</td></tr>
+        <tr><td class="field-name">packing_list</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short list of what to bring (e.g. "warm layers for desert nights").</td><td class="field-plain">A short list of things guests should bring.</td></tr>
       </table>
     </div>
   </details>
@@ -446,18 +490,19 @@
     <summary>4. Visual Gallery Section <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> give visual proof of the place/experience through photos, as a standalone scroll section.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> send us a batch of your best photos (rooms, grounds, food, experiences) for a gallery. Nice to have but not required: a short caption under each photo and category labels to group them.</p>
 
       <div class="block-title">Section Introduction</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section.</td></tr>
-        <tr><td class="field-name">caption</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One supporting line.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section.</td><td class="field-plain">A short title for this part of the page.</td></tr>
+        <tr><td class="field-name">caption</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One supporting line.</td><td class="field-plain">A short line of text under a photo, e.g. "Sunset view from the terrace."</td></tr>
       </table>
 
       <div class="block-title">Photos</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">photos</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each: <code>image</code> (required), <code>caption</code> (text, optional). A one-page site's gallery is a single set; unlike a multi-page gallery, category filtering typically isn't worth the complexity here.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">photos</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each: <code>image</code> (required), <code>caption</code> (text, optional). A one-page site's gallery is a single set; unlike a multi-page gallery, category filtering typically isn't worth the complexity here.</td><td class="field-plain">Your photos — each one can have a short caption if you'd like.</td></tr>
       </table>
     </div>
   </details>
@@ -466,18 +511,19 @@
     <summary>5. Amenities / Services Grid <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> quickly communicate everything included or offered, without requiring the visitor to read long prose.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> send us a simple list of what's included or available (e.g. Wi-Fi, pool, breakfast, parking) — one short label per item. An icon is picked automatically for each; no photos needed here.</p>
 
       <div class="block-title">Section Introduction</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section.</td></tr>
-        <tr><td class="field-name">summary</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One supporting line.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section.</td><td class="field-plain">A short title for this part of the page.</td></tr>
+        <tr><td class="field-name">summary</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One supporting line.</td><td class="field-plain">One or two sentences adding a bit more detail under your main heading.</td></tr>
       </table>
 
       <div class="block-title">Amenities</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">items</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each: <code>label</code> (text, required) — a short named amenity/service, shown as a scannable set rather than prose.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">items</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each: <code>label</code> (text, required) — a short named amenity/service, shown as a scannable set rather than prose.</td><td class="field-plain">The list of things to show here (e.g. your rooms, or your activities) — pulled from what you've already told us elsewhere.</td></tr>
       </table>
     </div>
   </details>
@@ -486,20 +532,21 @@
     <summary>6. Explore Nearby Section <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> for a location-based business, show what's around it — reassures visitors there's more to do than just stay on-site.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> this section is optional — only include it if there are real attractions nearby worth mentioning. If so, send us a name, short description, and a photo for each place.</p>
       <p class="note">Only relevant to a business whose location is part of the appeal (resorts, camps, destination hotels). A city-center business offering no distinct "nearby experiences" can omit this section.</p>
 
       <div class="block-title">Section Introduction</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Explore Nearby").</td></tr>
-        <tr><td class="field-name">context_line</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A line giving distance/context (e.g. how far the nearest town is).</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Explore Nearby").</td><td class="field-plain">A short title for this part of the page.</td></tr>
+        <tr><td class="field-name">context_line</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A line giving distance/context (e.g. how far the nearest town is).</td><td class="field-plain">A short line of helpful context, like how far away something is.</td></tr>
       </table>
 
       <div class="block-title">Categories</div>
       <div class="block-usage">Usage: groups nearby things to see/do into a small number of named categories (e.g. "On Site," "Heritage," "Markets," "Nearby Towns").</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">categories</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (if section used)</td><td>Each: <code>title</code> (text, required), <code>places</code> (list[text], required) — short names of places/attractions in that category.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">categories</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (if section used)</td><td>Each: <code>title</code> (text, required), <code>places</code> (list[text], required) — short names of places/attractions in that category.</td><td class="field-plain">Leave this to us — these are worked out automatically from what you've already given us.</td></tr>
       </table>
     </div>
   </details>
@@ -508,12 +555,13 @@
     <summary>7. Location &amp; Contact Section <span class="page-note">— reused: see Shared Content Blocks → Location &amp; Contact Info</span> <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> close the page with how to find and reach the business — the final content before the footer.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> send us your address, phone number, and email — these are required and used across the whole site, not just here. Nice to have but not required: a short note on distance from a nearby city or landmark.</p>
 
       <div class="block-title">Section Introduction</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Find Us").</td></tr>
-        <tr><td class="field-name">travel_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Brief travel/access note.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Find Us").</td><td class="field-plain">A short title for this part of the page.</td></tr>
+        <tr><td class="field-name">travel_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Brief travel/access note.</td><td class="field-plain">A short note on how to get there, e.g. nearest airport or station and travel time.</td></tr>
       </table>
 
       <div class="block-title">Contact Info <span class="block-note">— reuses Shared Content Blocks → Location &amp; Contact Info</span></div>
@@ -525,19 +573,20 @@
     <summary>8. Policies Section <span class="page-note">— House Rules &amp; Policies</span> <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> state the conditions of staying/booking in one place a visitor can check before booking, instead of burying them inside the offering descriptions.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> optional, but useful — send us your check-in/check-out times, cancellation terms, and any house rules (e.g. no pets, no smoking) as a simple list.</p>
       <p class="note">Only needed as its own section once there's enough policy content to warrant it. A business with minimal policies can instead state them briefly within the Offering Showcase section.</p>
 
       <div class="block-title">House Rules &amp; Policies</div>
       <div class="block-usage">Usage: the conditions of staying/booking, shown once for the whole property since a one-page site typically has one set of rules rather than per-offering variations.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">check_in</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Standard check-in time.</td></tr>
-        <tr><td class="field-name">check_out</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Standard check-out time.</td></tr>
-        <tr><td class="field-name">cancellation_policy</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Cancellation terms, ideally including a specific free-cancellation cutoff rather than vague language.</td></tr>
-        <tr><td class="field-name">id_requirement</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>What identification is required at check-in.</td></tr>
-        <tr><td class="field-name">age_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Minimum check-in age or child policy, if applicable.</td></tr>
-        <tr><td class="field-name">pet_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Whether pets are allowed and under what conditions.</td></tr>
-        <tr><td class="field-name">smoking_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Smoking policy, if relevant to the property type.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">check_in</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Standard check-in time.</td><td class="field-plain">Your standard check-in time.</td></tr>
+        <tr><td class="field-name">check_out</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Standard check-out time.</td><td class="field-plain">Your standard check-out time.</td></tr>
+        <tr><td class="field-name">cancellation_policy</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Cancellation terms, ideally including a specific free-cancellation cutoff rather than vague language.</td><td class="field-plain">Your cancellation rules, written out in plain sentences.</td></tr>
+        <tr><td class="field-name">id_requirement</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>What identification is required at check-in.</td><td class="field-plain">What ID guests need to show at check-in, if any.</td></tr>
+        <tr><td class="field-name">age_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Minimum check-in age or child policy, if applicable.</td><td class="field-plain">Any minimum age or child policy for check-in.</td></tr>
+        <tr><td class="field-name">pet_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Whether pets are allowed and under what conditions.</td><td class="field-plain">Whether pets are allowed, and any conditions.</td></tr>
+        <tr><td class="field-name">smoking_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Smoking policy, if relevant to the property type.</td><td class="field-plain">Your smoking policy, if relevant.</td></tr>
       </table>
     </div>
   </details>
@@ -546,12 +595,13 @@
     <summary>9. FAQ Section <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> answer common pre-booking questions in one place, reducing the number of enquiries that need a direct reply.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> optional — send us a short list of questions guests often ask you, each with a one or two sentence answer (e.g. "Do you allow pets?").</p>
       <p class="note">Only needed as its own section once the question list grows past what fits comfortably inside the Location &amp; Contact Section. A short list can instead stay inline there.</p>
 
       <div class="block-title">Frequently Asked Questions</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">faqs</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1, if section used)</td><td>Each: <code>question</code> (text, required), <code>answer</code> (richtext, required). Typically covers seasonality, payment options, cancellation, pets, and ID requirements.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">faqs</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1, if section used)</td><td>Each: <code>question</code> (text, required), <code>answer</code> (richtext, required). Typically covers seasonality, payment options, cancellation, pets, and ID requirements.</td><td class="field-plain">Your frequently asked questions — each one needs a question and a short answer.</td></tr>
       </table>
     </div>
   </details>
@@ -560,13 +610,14 @@
     <summary>10. Awards Section <span class="page-note">— Awards &amp; Certifications</span> <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> present third-party recognition in full when there's enough of it to warrant more than a short strip within the About Section.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> optional — only if you have several awards or certifications worth showing. Send us the name, issuer, year, and a logo/badge image for each.</p>
       <p class="note">Only needed as its own section for a business with a genuinely long list of awards/certifications. Otherwise, show them directly within the About Section or Footer instead.</p>
 
       <div class="block-title">Awards &amp; Certifications</div>
       <div class="block-usage">Usage: third-party recognition that supports trust — star ratings, eco-certifications, press mentions. Only real, verifiable awards; never invented.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">awards</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1, if section used)</td><td>Each: <code>title</code> (text, required — e.g. "4-Star Rated," "Green Key Certified"), <code>issuer</code> (text, optional), <code>year</code> (number, optional), <code>logo</code> (image, optional).</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">awards</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1, if section used)</td><td>Each: <code>title</code> (text, required — e.g. "4-Star Rated," "Green Key Certified"), <code>issuer</code> (text, optional), <code>year</code> (number, optional), <code>logo</code> (image, optional).</td><td class="field-plain">Any awards or certifications you've received — each with a name, and the organization that gave it if you want to mention that.</td></tr>
       </table>
     </div>
   </details>
@@ -583,13 +634,13 @@
     <div class="page-body">
       <div class="block-usage">Usage: the sticky header, present throughout the scroll; links jump to in-page sections rather than separate URLs.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">business_name</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Shown in the header and used in the page title/footer.</td></tr>
-        <tr><td class="field-name">logo</td><td class="field-type">image</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If absent, the business name is shown as text instead.</td></tr>
-        <tr><td class="field-name">nav_sections</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Each: <code>label</code> (text), <code>anchor</code> (link, an in-page anchor) — the fixed set of sections a visitor can jump to directly, in page order.</td></tr>
-        <tr><td class="field-name">primary_contact_phone</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Shown persistently in the header.</td></tr>
-        <tr><td class="field-name">primary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The site-wide main action (usually "Book Now"), reachable from the header at all times.</td></tr>
-        <tr><td class="field-name">language_options</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If the site supports more than one language, the header carries the switcher.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">business_name</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Shown in the header and used in the page title/footer.</td><td class="field-plain">Your hotel's name.</td></tr>
+        <tr><td class="field-name">logo</td><td class="field-type">image</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If absent, the business name is shown as text instead.</td><td class="field-plain">Your logo image, if you have one. If not, we'll just show your hotel's name as text.</td></tr>
+        <tr><td class="field-name">nav_sections</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Each: <code>label</code> (text), <code>anchor</code> (link, an in-page anchor) — the fixed set of sections a visitor can jump to directly, in page order.</td><td class="field-plain">The menu at the top of the page — the list of section names people can click to jump down the page (e.g. About, Rooms, Gallery, Contact).</td></tr>
+        <tr><td class="field-name">primary_contact_phone</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Shown persistently in the header.</td><td class="field-plain">Your main phone number, shown at the top of every page.</td></tr>
+        <tr><td class="field-name">primary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The site-wide main action (usually "Book Now"), reachable from the header at all times.</td><td class="field-plain">The main button — usually "Book Now" — and where it should send people (your booking page or booking engine link).</td></tr>
+        <tr><td class="field-name">language_options</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If the site supports more than one language, the header carries the switcher.</td><td class="field-plain">If you want the site available in more than one language, list which ones — a switcher appears in the header.</td></tr>
       </table>
     </div>
   </details>
@@ -599,16 +650,16 @@
     <div class="page-body">
       <div class="block-usage">Usage: describes a bookable room/service/product offering, fully — there is no separate detail page on a one-page site, so every field that would otherwise live there belongs here instead.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">title</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Name of the offering.</td></tr>
-        <tr><td class="field-name">images</td><td class="field-type">image[]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Photos of the offering.</td></tr>
-        <tr><td class="field-name">highlight_label</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short status label, e.g. "Most Popular" — optional, not every offering needs one.</td></tr>
-        <tr><td class="field-name">specs</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>label</code>, <code>value</code> — e.g. size, occupancy, bed type.</td></tr>
-        <tr><td class="field-name">description</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short description.</td></tr>
-        <tr><td class="field-name">attributes</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short feature/amenity tags specific to this offering.</td></tr>
-        <tr><td class="field-name">rate_plans</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>label</code> (text, required — e.g. "Room Only," "Breakfast Included," "All-Inclusive"), <code>price</code> (price, optional). Omit if the offering has only one fixed rate.</td></tr>
-        <tr><td class="field-name">price</td><td class="field-type">price</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Shown if the business wants a starting price visible without a booking click.</td></tr>
-        <tr><td class="field-name">booking_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Where "Book Now" sends the visitor for this specific offering (booking engine).</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">title</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Name of the offering.</td><td class="field-plain">The name of this item (e.g. "Deluxe Room," "4-Star Rated").</td></tr>
+        <tr><td class="field-name">images</td><td class="field-type">image[]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Photos of the offering.</td><td class="field-plain">A few photos, in the order you want them shown.</td></tr>
+        <tr><td class="field-name">highlight_label</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short status label, e.g. "Most Popular" — optional, not every offering needs one.</td><td class="field-plain">A short badge like "Most Popular," if you want to flag one option.</td></tr>
+        <tr><td class="field-name">specs</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>label</code>, <code>value</code> — e.g. size, occupancy, bed type.</td><td class="field-plain">Key facts in short pairs, like "Size: 300 sq ft" or "Sleeps: 2 guests."</td></tr>
+        <tr><td class="field-name">description</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short description.</td><td class="field-plain">The full write-up — as many sentences or paragraphs as you need to describe it properly.</td></tr>
+        <tr><td class="field-name">attributes</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short feature/amenity tags specific to this offering.</td><td class="field-plain">The list of things you're comparing (e.g. size, how many guests, whether breakfast is included).</td></tr>
+        <tr><td class="field-name">rate_plans</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>label</code> (text, required — e.g. "Room Only," "Breakfast Included," "All-Inclusive"), <code>price</code> (price, optional). Omit if the offering has only one fixed rate.</td><td class="field-plain">If this item has more than one rate (e.g. "Room Only" vs. "Breakfast Included"), list each rate's name and price.</td></tr>
+        <tr><td class="field-name">price</td><td class="field-type">price</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Shown if the business wants a starting price visible without a booking click.</td><td class="field-plain">The price, if you want it shown on the page.</td></tr>
+        <tr><td class="field-name">booking_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Where "Book Now" sends the visitor for this specific offering (booking engine).</td><td class="field-plain">Where "Book Now" should send people for this specific item — usually your booking engine link.</td></tr>
       </table>
     </div>
   </details>
@@ -618,12 +669,12 @@
     <div class="page-body">
       <div class="block-usage">Usage: the business's canonical contact details, defined once and reused wherever contact information needs to appear.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">address</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Physical address, if relevant to the business.</td></tr>
-        <tr><td class="field-name">phone</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Tappable/clickable phone contact.</td></tr>
-        <tr><td class="field-name">email</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Email contact (mailto:).</td></tr>
-        <tr><td class="field-name">map_location</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Coordinates or address used to place a map; falls back to a plain address/contact card if absent or if the map fails to load.</td></tr>
-        <tr><td class="field-name">distance_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A note on distance/access from a nearby city or landmark.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">address</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Physical address, if relevant to the business.</td><td class="field-plain">Your physical address, if you have a street location.</td></tr>
+        <tr><td class="field-name">phone</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Tappable/clickable phone contact.</td><td class="field-plain">Your phone number, written so people can tap to call.</td></tr>
+        <tr><td class="field-name">email</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Email contact (mailto:).</td><td class="field-plain">Your email address.</td></tr>
+        <tr><td class="field-name">map_location</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Coordinates or address used to place a map; falls back to a plain address/contact card if absent or if the map fails to load.</td><td class="field-plain">Your location, so we can place a map pin. We'll fall back to just showing your address if a map can't load.</td></tr>
+        <tr><td class="field-name">distance_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A note on distance/access from a nearby city or landmark.</td><td class="field-plain">A short note on how far you are from a nearby city or landmark.</td></tr>
       </table>
     </div>
   </details>
@@ -633,10 +684,10 @@
     <div class="page-body">
       <div class="block-usage">Usage: social proof. Only real, attributed reviews or a real aggregate rating — never an invented quote, name, or score.</div>
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">aggregate_rating</td><td class="field-type">number</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>An overall score pulled from a real source (e.g. Google, TripAdvisor, Booking.com) — not computed or estimated by the builder.</td></tr>
-        <tr><td class="field-name">rating_source</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Which platform the aggregate_rating is from.</td></tr>
-        <tr><td class="field-name">reviews</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each review: <code>rating</code> (number, optional), <code>quote</code> (richtext, required), <code>author_name</code> (text, required), <code>source</code> (text, e.g. "Google," "a guest in [city]" — optional).</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">aggregate_rating</td><td class="field-type">number</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>An overall score pulled from a real source (e.g. Google, TripAdvisor, Booking.com) — not computed or estimated by the builder.</td><td class="field-plain">Your overall rating from a real review site (e.g. 4.5 out of 5), if you have one.</td></tr>
+        <tr><td class="field-name">rating_source</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Which platform the aggregate_rating is from.</td><td class="field-plain">Which review site that rating came from (e.g. Google, TripAdvisor).</td></tr>
+        <tr><td class="field-name">reviews</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each review: <code>rating</code> (number, optional), <code>quote</code> (richtext, required), <code>author_name</code> (text, required), <code>source</code> (text, e.g. "Google," "a guest in [city]" — optional).</td><td class="field-plain">A few real guest reviews — each with a name and a short quote. Only genuine reviews, never made up.</td></tr>
       </table>
     </div>
   </details>
@@ -645,12 +696,12 @@
     <summary>Footer Content</summary>
     <div class="page-body">
       <table class="field-table">
-        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
-        <tr><td class="field-name">tagline</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short positioning line under the business name.</td></tr>
-        <tr><td class="field-name">quick_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Same as nav_sections, reused — typically every section listed again as an in-page anchor.</td></tr>
-        <tr><td class="field-name">contact_info</td><td class="field-type">object</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Reuses Location &amp; Contact Info.</td></tr>
-        <tr><td class="field-name">social_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>platform</code> (text), <code>url</code> (link).</td></tr>
-        <tr><td class="field-name">copyright_year</td><td class="field-type">number</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Defaults to the current year if not supplied.</td></tr>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">tagline</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short positioning line under the business name.</td><td class="field-plain">A short line above your main heading, like your location or a quick tagline.</td></tr>
+        <tr><td class="field-name">quick_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Same as nav_sections, reused — typically every section listed again as an in-page anchor.</td><td class="field-plain">Leave this to us — this repeats your page menu in the footer.</td></tr>
+        <tr><td class="field-name">contact_info</td><td class="field-type">object</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Reuses Location &amp; Contact Info.</td><td class="field-plain">Leave this to us — it repeats your contact details in the footer.</td></tr>
+        <tr><td class="field-name">social_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>platform</code> (text), <code>url</code> (link).</td><td class="field-plain">Links to your social media pages, if you have any.</td></tr>
+        <tr><td class="field-name">copyright_year</td><td class="field-type">number</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Defaults to the current year if not supplied.</td><td class="field-plain">Leave this to us — this updates automatically each year.</td></tr>
       </table>
     </div>
   </details>
@@ -660,6 +711,8 @@
 <!-- ======================= ENVIRONMENT ======================= -->
 <section class="block" id="environment">
   <h2>Environment</h2>
+  <p class="env-plain-note"><strong>In plain words:</strong> this whole section is handled by your web developer — you don't need to understand any of it. Just know it's covered as part of building and running your site.</p>
+
   <p class="block-sub">Technical environment, dependencies, and feature baseline — organized by the section each item applies to, matching the structure of Sections &amp; Content Fields above. Items that apply to the whole page regardless of content sit in Site-Wide instead of being repeated per section. Each item still carries its priority: <span class="tier-chip critical" style="padding:1px 7px;">CRITICAL</span> <span class="tier-chip important" style="padding:1px 7px;">IMPORTANT</span> <span class="tier-chip nice" style="padding:1px 7px;">NICE TO HAVE</span>.</p>
 
   <h3 class="subsection" id="env-sitewide">Site-Wide</h3>
