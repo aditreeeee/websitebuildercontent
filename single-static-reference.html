@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One-Page Website — Content Schema</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fbf6f6;
+    --panel: #ffffff;
+    --panel-2: #f7ecec;
+    --ink: #2e1a1f;
+    --muted: #7a5a5f;
+    --line: #ead9dc;
+    --accent: #7a1f32;
+    --required: #7a1f32;
+    --optional: #9c5a68;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header.page-head {
+    padding: 48px 24px 28px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  header.page-head h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+  }
+  header.page-head p {
+    margin: 0;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.95rem;
+  }
+  nav.toc {
+    max-width: 920px;
+    margin: 24px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  nav.toc a {
+    text-decoration: none;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    background: var(--bg);
+  }
+  nav.toc a:hover { background: var(--line); }
+
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 100px;
+  }
+
+  section.block {
+    margin-bottom: 64px;
+  }
+  section.block > h2 {
+    font-size: 1.6rem;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  section.block > .block-sub {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+
+  .legend {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 5px;
+    margin-left: 4px;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .tag.required { background: #fbe0df; color: #a31f17; border: 1px solid #f0b3af; }
+  .tag.optional { background: #fdf3d6; color: #8a6a00; border: 1px solid #f0dd9c; }
+
+  /* Section-level grouping: one per on-page section, in scroll order */
+  details.page {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  details.page > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    background: var(--panel-2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  details.page > summary::-webkit-details-marker { display: none; }
+  details.page > summary::before {
+    content: "▾";
+    color: var(--accent);
+    display: inline-block;
+    width: 1em;
+    transition: transform 0.15s ease;
+  }
+  details.page:not([open]) > summary::before { transform: rotate(-90deg); }
+  details.page > summary .page-note {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  details.page > summary .page-tier {
+    margin-left: auto;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .page-tier.important { background: #fbe0df; color: #a31f17; border: 1px solid #f0b3af; }
+  .page-tier.optional { background: #fdf3d6; color: #8a6a00; border: 1px solid #f0dd9c; }
+  .page-body {
+    padding: 4px 18px 20px;
+  }
+  .page-purpose {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.92rem;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 6px 0 18px;
+  }
+  .page-purpose strong {
+    color: var(--accent);
+  }
+
+  /* Block = one named content unit within a section */
+  .block-title {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--ink);
+    margin: 20px 0 2px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .block-title .block-note {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .block-usage {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 2px 0 8px;
+  }
+
+  table.field-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.88rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  table.field-table th, table.field-table td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.field-table th {
+    background: #f7e9ec;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  table.field-table tr:last-child td { border-bottom: none; }
+  table.field-table td.field-name { font-weight: 600; white-space: nowrap; }
+  table.field-table td.field-type {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  table.field-table td.field-req { white-space: nowrap; }
+
+  p.note {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 8px;
+    margin-bottom: 16px;
+  }
+
+  h3.subsection {
+    font-size: 1.3rem;
+    margin-top: 44px;
+    margin-bottom: 4px;
+    color: var(--ink);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Environment: tiered groups */
+  .tier-title {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 36px 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tier-title .tier-chip {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .tier-chip.critical { background: #f6d9de; color: #5c1021; border: 1px solid #e3a7b3; }
+  .tier-chip.important { background: #fbe0df; color: #a31f17; border: 1px solid #f0b3af; }
+  .tier-chip.nice { background: #fdf3d6; color: #8a6a00; border: 1px solid #f0dd9c; }
+  p.tier-note {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 0 0 14px;
+  }
+
+  .env-group-title {
+    font-weight: 700;
+    margin: 20px 0 8px;
+    font-size: 0.98rem;
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  table.env-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.92rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  table.env-table th, table.env-table td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.env-table th {
+    background: #f7e9ec;
+    width: 200px;
+    font-weight: 700;
+  }
+  table.env-table tr:last-child td, table.env-table tr:last-child th { border-bottom: none; }
+
+  code {
+    font-family: var(--mono);
+    background: #f7e9ec;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  footer.page-foot {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>One-Page Website — Content Schema</h1>
+  <p>Template-agnostic content model for a single-page hotel/hospitality site: what content exists, what shape it takes, and how a website builder should use it — independent of any one visual design.</p>
+  <nav class="toc">
+    <a href="#how-to-read">How to Read This</a>
+    <a href="#sections">Sections &amp; Content Fields</a>
+    <a href="#shared">Shared Content Blocks</a>
+    <a href="#environment">Environment</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ======================= HOW TO READ THIS ======================= -->
+<section class="block" id="how-to-read">
+  <h2>How to Read This</h2>
+  <div class="legend">
+    <strong>Field types used throughout:</strong>
+    <code>text</code> (short line) ·
+    <code>richtext</code> (paragraph, may include basic formatting) ·
+    <code>image</code> (single photo/graphic) ·
+    <code>image[]</code> (multiple photos, ordered) ·
+    <code>list[text]</code> (an ordered list of short strings) ·
+    <code>list[object]</code> (a repeating group of fields, i.e. an array of cards/rows/items) ·
+    <code>link</code> (URL, internal anchor, tel:, mailto:, or wa.me) ·
+    <code>date</code> · <code>number</code> · <code>price</code> · <code>boolean</code> (on/off)
+    <br><br>
+    <span class="tag required">REQUIRED</span> the business must provide this for the section to be usable &nbsp;&nbsp;
+    <span class="tag optional">OPTIONAL</span> the business may provide this; the section still works without it
+  </div>
+</section>
+
+<!-- ======================= SECTIONS ======================= -->
+<section class="block" id="sections">
+  <h2>Sections &amp; Content Fields</h2>
+  <p class="block-sub">Each section below is defined by its purpose (what it does for a visitor scrolling through the page), then the content blocks it is built from, each with a field table. A block marked "reused" points to its definition in Shared Content Blocks rather than repeating it. Listed in on-page scroll order.</p>
+
+  <details class="page" open>
+    <summary>1. Welcome / Hero Section <span class="page-tier important">IMPORTANT</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> the first thing a visitor sees — states what the business is/offers and gives the primary action, before anything else on the page.</p>
+
+      <div class="block-title">Hero Content</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">tagline</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short line of context above the headline (e.g. the location or category).</td></tr>
+        <tr><td class="field-name">headline</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The single statement that says what this business is/offers.</td></tr>
+        <tr><td class="field-name">summary</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One to two sentences expanding on the headline (kept short — this is the first screen).</td></tr>
+        <tr><td class="field-name">images</td><td class="field-type">image[]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>One or more photos representing the business; a builder may show one or cycle through several.</td></tr>
+        <tr><td class="field-name">primary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The main action a visitor should take (booking engine, or jump to a later section).</td></tr>
+        <tr><td class="field-name">secondary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A lower-commitment action, typically an in-page jump to another section (e.g. "see rooms").</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>2. About Section <span class="page-tier important">IMPORTANT</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> build trust by introducing who runs the business and why, before asking the visitor to look at offerings or book.</p>
+
+      <div class="block-title">Story</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Our Story").</td></tr>
+        <tr><td class="field-name">story</td><td class="field-type">richtext</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The narrative introducing the business — history, values, what makes it distinct.</td></tr>
+        <tr><td class="field-name">pull_quote</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short standout line pulled from or related to the story text.</td></tr>
+        <tr><td class="field-name">image</td><td class="field-type">image</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A supporting photo.</td></tr>
+      </table>
+
+      <div class="block-title">Highlights <span class="block-note">(optional, two groups)</span></div>
+      <div class="block-usage">Usage: two short bullet groups contrasting two sides of what the business offers (e.g. "Experience" vs. "Comfort") — purely optional scannable support for the story text above.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">group_1_title</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Label for the first bullet group.</td></tr>
+        <tr><td class="field-name">group_1_items</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short bullet points (a few words each).</td></tr>
+        <tr><td class="field-name">group_2_title</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Label for the second bullet group.</td></tr>
+        <tr><td class="field-name">group_2_items</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short bullet points.</td></tr>
+      </table>
+
+      <div class="block-title">Guest Reviews <span class="block-note">— reused: see Shared Content Blocks → Reviews &amp; Ratings</span></div>
+      <div class="block-usage">Usage: social proof, shown once within the About Section since there's no separate Home/About split on a one-page site.</div>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>3. Offering Showcase <span class="page-note">— e.g. Rooms, Services, Products</span> <span class="page-tier important">IMPORTANT</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> let a visitor see and choose between the business's main bookable offerings, without leaving the page.</p>
+
+      <div class="block-title">Section Introduction</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Name of this group of offerings (e.g. "Rooms").</td></tr>
+        <tr><td class="field-name">summary</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One line framing what follows.</td></tr>
+      </table>
+
+      <div class="block-title">Offering Entries <span class="block-note">— reused: see Shared Content Blocks → Offering Card List</span></div>
+      <div class="block-usage">Usage: the core content of this section — one entry per offering. On a one-page site, every offering is described fully here; there is no separate detail page to link out to.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">items</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each item uses the Offering Card fields (see Shared Content Blocks).</td></tr>
+      </table>
+
+      <div class="block-title">Pre-Arrival Guest Info <span class="block-note">(optional)</span></div>
+      <div class="block-usage">Usage: practical information for a guest who has already booked and is preparing to arrive — distinct from the offering descriptions above, which are written to help a visitor decide whether to book.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">directions_note</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>How to reach the property from the nearest station, airport, or landmark.</td></tr>
+        <tr><td class="field-name">weather_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A general climate/seasonal note to help a guest pack appropriately.</td></tr>
+        <tr><td class="field-name">packing_list</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short list of what to bring (e.g. "warm layers for desert nights").</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>4. Visual Gallery Section <span class="page-tier important">IMPORTANT</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> give visual proof of the place/experience through photos, as a standalone scroll section.</p>
+
+      <div class="block-title">Section Introduction</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section.</td></tr>
+        <tr><td class="field-name">caption</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One supporting line.</td></tr>
+      </table>
+
+      <div class="block-title">Photos</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">photos</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each: <code>image</code> (required), <code>caption</code> (text, optional). A one-page site's gallery is a single set; unlike a multi-page gallery, category filtering typically isn't worth the complexity here.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>5. Amenities / Services Grid <span class="page-tier important">IMPORTANT</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> quickly communicate everything included or offered, without requiring the visitor to read long prose.</p>
+
+      <div class="block-title">Section Introduction</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section.</td></tr>
+        <tr><td class="field-name">summary</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>One supporting line.</td></tr>
+      </table>
+
+      <div class="block-title">Amenities</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">items</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Each: <code>label</code> (text, required) — a short named amenity/service, shown as a scannable set rather than prose.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>6. Explore Nearby Section <span class="page-tier optional">OPTIONAL</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> for a location-based business, show what's around it — reassures visitors there's more to do than just stay on-site.</p>
+      <p class="note">Only relevant to a business whose location is part of the appeal (resorts, camps, destination hotels). A city-center business offering no distinct "nearby experiences" can omit this section.</p>
+
+      <div class="block-title">Section Introduction</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Explore Nearby").</td></tr>
+        <tr><td class="field-name">context_line</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A line giving distance/context (e.g. how far the nearest town is).</td></tr>
+      </table>
+
+      <div class="block-title">Categories</div>
+      <div class="block-usage">Usage: groups nearby things to see/do into a small number of named categories (e.g. "On Site," "Heritage," "Markets," "Nearby Towns").</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">categories</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (if section used)</td><td>Each: <code>title</code> (text, required), <code>places</code> (list[text], required) — short names of places/attractions in that category.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>7. Location &amp; Contact Section <span class="page-note">— reused: see Shared Content Blocks → Location &amp; Contact Info</span> <span class="page-tier important">IMPORTANT</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> close the page with how to find and reach the business — the final content before the footer.</p>
+
+      <div class="block-title">Section Introduction</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">heading</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short title for the section (e.g. "Find Us").</td></tr>
+        <tr><td class="field-name">travel_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Brief travel/access note.</td></tr>
+      </table>
+
+      <div class="block-title">Contact Info <span class="block-note">— reuses Shared Content Blocks → Location &amp; Contact Info</span></div>
+      <p class="note">On a one-page site, this section is also usually the only place contact details appear beyond the header/footer — see Location &amp; Contact Info in Shared Content Blocks for the full field list.</p>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>8. Policies Section <span class="page-note">— House Rules &amp; Policies</span> <span class="page-tier optional">OPTIONAL</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> state the conditions of staying/booking in one place a visitor can check before booking, instead of burying them inside the offering descriptions.</p>
+      <p class="note">Only needed as its own section once there's enough policy content to warrant it. A business with minimal policies can instead state them briefly within the Offering Showcase section.</p>
+
+      <div class="block-title">House Rules &amp; Policies</div>
+      <div class="block-usage">Usage: the conditions of staying/booking, shown once for the whole property since a one-page site typically has one set of rules rather than per-offering variations.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">check_in</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Standard check-in time.</td></tr>
+        <tr><td class="field-name">check_out</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Standard check-out time.</td></tr>
+        <tr><td class="field-name">cancellation_policy</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Cancellation terms, ideally including a specific free-cancellation cutoff rather than vague language.</td></tr>
+        <tr><td class="field-name">id_requirement</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>What identification is required at check-in.</td></tr>
+        <tr><td class="field-name">age_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Minimum check-in age or child policy, if applicable.</td></tr>
+        <tr><td class="field-name">pet_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Whether pets are allowed and under what conditions.</td></tr>
+        <tr><td class="field-name">smoking_policy</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Smoking policy, if relevant to the property type.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>9. FAQ Section <span class="page-tier optional">OPTIONAL</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> answer common pre-booking questions in one place, reducing the number of enquiries that need a direct reply.</p>
+      <p class="note">Only needed as its own section once the question list grows past what fits comfortably inside the Location &amp; Contact Section. A short list can instead stay inline there.</p>
+
+      <div class="block-title">Frequently Asked Questions</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">faqs</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1, if section used)</td><td>Each: <code>question</code> (text, required), <code>answer</code> (richtext, required). Typically covers seasonality, payment options, cancellation, pets, and ID requirements.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>10. Awards Section <span class="page-note">— Awards &amp; Certifications</span> <span class="page-tier optional">OPTIONAL</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> present third-party recognition in full when there's enough of it to warrant more than a short strip within the About Section.</p>
+      <p class="note">Only needed as its own section for a business with a genuinely long list of awards/certifications. Otherwise, show them directly within the About Section or Footer instead.</p>
+
+      <div class="block-title">Awards &amp; Certifications</div>
+      <div class="block-usage">Usage: third-party recognition that supports trust — star ratings, eco-certifications, press mentions. Only real, verifiable awards; never invented.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">awards</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1, if section used)</td><td>Each: <code>title</code> (text, required — e.g. "4-Star Rated," "Green Key Certified"), <code>issuer</code> (text, optional), <code>year</code> (number, optional), <code>logo</code> (image, optional).</td></tr>
+      </table>
+    </div>
+  </details>
+
+</section>
+
+<!-- ======================= SHARED CONTENT BLOCKS ======================= -->
+<section class="block" id="shared">
+  <h2>Shared Content Blocks</h2>
+  <p class="block-sub">These content structures are reused across more than one place on the page (typically the header, the footer, and a dedicated section), so they're defined once here. Everywhere a section above says "reused," it means these same fields, populated with that one set of data.</p>
+
+  <details class="page" open>
+    <summary>Site Identity &amp; Navigation</summary>
+    <div class="page-body">
+      <div class="block-usage">Usage: the sticky header, present throughout the scroll; links jump to in-page sections rather than separate URLs.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">business_name</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Shown in the header and used in the page title/footer.</td></tr>
+        <tr><td class="field-name">logo</td><td class="field-type">image</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If absent, the business name is shown as text instead.</td></tr>
+        <tr><td class="field-name">nav_sections</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Each: <code>label</code> (text), <code>anchor</code> (link, an in-page anchor) — the fixed set of sections a visitor can jump to directly, in page order.</td></tr>
+        <tr><td class="field-name">primary_contact_phone</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Shown persistently in the header.</td></tr>
+        <tr><td class="field-name">primary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The site-wide main action (usually "Book Now"), reachable from the header at all times.</td></tr>
+        <tr><td class="field-name">language_options</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If the site supports more than one language, the header carries the switcher.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>Offering Card List <span class="page-note">— used by: Offering Showcase</span></summary>
+    <div class="page-body">
+      <div class="block-usage">Usage: describes a bookable room/service/product offering, fully — there is no separate detail page on a one-page site, so every field that would otherwise live there belongs here instead.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">title</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Name of the offering.</td></tr>
+        <tr><td class="field-name">images</td><td class="field-type">image[]</td><td class="field-req"><span class="tag required">REQUIRED</span> (min 1)</td><td>Photos of the offering.</td></tr>
+        <tr><td class="field-name">highlight_label</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short status label, e.g. "Most Popular" — optional, not every offering needs one.</td></tr>
+        <tr><td class="field-name">specs</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>label</code>, <code>value</code> — e.g. size, occupancy, bed type.</td></tr>
+        <tr><td class="field-name">description</td><td class="field-type">richtext</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A short description.</td></tr>
+        <tr><td class="field-name">attributes</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short feature/amenity tags specific to this offering.</td></tr>
+        <tr><td class="field-name">rate_plans</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>label</code> (text, required — e.g. "Room Only," "Breakfast Included," "All-Inclusive"), <code>price</code> (price, optional). Omit if the offering has only one fixed rate.</td></tr>
+        <tr><td class="field-name">price</td><td class="field-type">price</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Shown if the business wants a starting price visible without a booking click.</td></tr>
+        <tr><td class="field-name">booking_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Where "Book Now" sends the visitor for this specific offering (booking engine).</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>Location &amp; Contact Info <span class="page-note">— used by: Location &amp; Contact Section, Footer</span></summary>
+    <div class="page-body">
+      <div class="block-usage">Usage: the business's canonical contact details, defined once and reused wherever contact information needs to appear.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">address</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Physical address, if relevant to the business.</td></tr>
+        <tr><td class="field-name">phone</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Tappable/clickable phone contact.</td></tr>
+        <tr><td class="field-name">email</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Email contact (mailto:).</td></tr>
+        <tr><td class="field-name">map_location</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Coordinates or address used to place a map; falls back to a plain address/contact card if absent or if the map fails to load.</td></tr>
+        <tr><td class="field-name">distance_note</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>A note on distance/access from a nearby city or landmark.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>Reviews &amp; Ratings <span class="page-note">— used by: About Section</span></summary>
+    <div class="page-body">
+      <div class="block-usage">Usage: social proof. Only real, attributed reviews or a real aggregate rating — never an invented quote, name, or score.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">aggregate_rating</td><td class="field-type">number</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>An overall score pulled from a real source (e.g. Google, TripAdvisor, Booking.com) — not computed or estimated by the builder.</td></tr>
+        <tr><td class="field-name">rating_source</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Which platform the aggregate_rating is from.</td></tr>
+        <tr><td class="field-name">reviews</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each review: <code>rating</code> (number, optional), <code>quote</code> (richtext, required), <code>author_name</code> (text, required), <code>source</code> (text, e.g. "Google," "a guest in [city]" — optional).</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>Footer Content</summary>
+    <div class="page-body">
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th></tr>
+        <tr><td class="field-name">tagline</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short positioning line under the business name.</td></tr>
+        <tr><td class="field-name">quick_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Same as nav_sections, reused — typically every section listed again as an in-page anchor.</td></tr>
+        <tr><td class="field-name">contact_info</td><td class="field-type">object</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Reuses Location &amp; Contact Info.</td></tr>
+        <tr><td class="field-name">social_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Each: <code>platform</code> (text), <code>url</code> (link).</td></tr>
+        <tr><td class="field-name">copyright_year</td><td class="field-type">number</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Defaults to the current year if not supplied.</td></tr>
+      </table>
+    </div>
+  </details>
+
+</section>
+
+<!-- ======================= ENVIRONMENT ======================= -->
+<section class="block" id="environment">
+  <h2>Environment</h2>
+  <p class="block-sub">Technical environment, dependencies, and feature baseline — organized by the section each item applies to, matching the structure of Sections &amp; Content Fields above. Items that apply to the whole page regardless of content sit in Site-Wide instead of being repeated per section. Each item still carries its priority: <span class="tier-chip critical" style="padding:1px 7px;">CRITICAL</span> <span class="tier-chip important" style="padding:1px 7px;">IMPORTANT</span> <span class="tier-chip nice" style="padding:1px 7px;">NICE TO HAVE</span>.</p>
+
+  <h3 class="subsection" id="env-sitewide">Site-Wide</h3>
+  <p class="note">Applies to the whole page, independent of any one section's content. On a one-page site, "site-wide" effectively means "page-wide" since there's only one URL.</p>
+
+  <div class="env-group-title">Infrastructure &amp; Hosting <span class="tier-chip critical">CRITICAL</span></div>
+  <table class="env-table">
+    <tr><th>Domain name</th><td>Attached to the site using the hosting account's Property ID.</td></tr>
+    <tr><th>Hosting server</th><td>Bluehost.</td></tr>
+    <tr><th>Frontend</th><td>Built from the wireframe (website layout and structure) defined in this document's Sections &amp; Content Fields section.</td></tr>
+    <tr><th>Database</th><td>Stores the website's content and configuration.</td></tr>
+    <tr><th>Operating system</th><td>Server-side: any; the site must run on all client-side operating systems.</td></tr>
+    <tr><th>Programming tools</th><td>PHP and/or HTML.</td></tr>
+    <tr><th>Browser support</th><td>Any modern web browser.</td></tr>
+  </table>
+
+  <div class="env-group-title">Security <span class="tier-chip critical">CRITICAL</span></div>
+  <table class="env-table">
+    <tr><th>External links</th><td><code>rel="noopener noreferrer"</code> on every <code>target="_blank"</code> link, with no exceptions.</td></tr>
+    <tr><th>Transport</th><td>Forced HTTPS redirect and HSTS at the hosting/CDN layer.</td></tr>
+    <tr><th>CSP</th><td>A Content-Security-Policy header appropriate to the number of third-party scripts/fonts/embeds the page loads.</td></tr>
+  </table>
+
+  <div class="env-group-title">Legal / Trust <span class="tier-chip critical">CRITICAL</span></div>
+  <table class="env-table">
+    <tr><th>Privacy Policy</th><td>A page or modal (given the one-page format) disclosing any analytics, font, or map scripts that set third-party cookies or make external requests.</td></tr>
+    <tr><th>Terms</th><td>A Terms of Service / booking terms page or modal covering cancellation policy and liability.</td></tr>
+    <tr><th>Cookie consent</th><td>A cookie-consent banner/mechanism if analytics or ad tracking is running.</td></tr>
+  </table>
+
+  <div class="env-group-title">Accessibility &amp; Markup <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Landmarks</th><td>Semantic <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;header role="banner"&gt;</code>, <code>&lt;footer&gt;</code> — especially important here since every section is reached by anchor rather than by its own page.</td></tr>
+    <tr><th>Skip link</th><td>A visible-on-focus skip-to-content link at the top of the page.</td></tr>
+    <tr><th>ARIA</th><td><code>aria-current</code> on the active in-page nav link as the visitor scrolls past each section, <code>aria-expanded</code>/<code>aria-controls</code> on the mobile menu toggle.</td></tr>
+    <tr><th>Keyboard support</th><td>Focus-trapping in the mobile drawer and any lightbox modal; visible focus outlines never suppressed.</td></tr>
+    <tr><th>Viewport</th><td><code>width=device-width, initial-scale=1</code> — never set <code>maximum-scale</code>, which blocks pinch-zoom.</td></tr>
+  </table>
+
+  <div class="env-group-title">Meta Tags &amp; Crawling <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Meta tags</th><td>Title, meta description, Open Graph, Twitter Card tags, canonical URL. On a one-page site there's only one set to get right.</td></tr>
+    <tr><th>Structured data</th><td>JSON-LD <code>LodgingBusiness</code>/<code>Hotel</code> schema (address, geo-coordinates, price range, amenities, aggregate rating); <code>FAQPage</code> schema if an FAQ block is used anywhere on the page.</td></tr>
+    <tr><th>Crawl config</th><td><code>robots.txt</code> and <code>sitemap.xml</code> present and linked.</td></tr>
+    <tr><th>Alt text</th><td>Meaningful alt text on every content image; empty <code>alt=""</code> reserved intentionally for decorative images only.</td></tr>
+  </table>
+
+  <div class="env-group-title">Performance <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Image formats</th><td>WebP (or AVIF) with a fallback format via <code>&lt;picture&gt;</code>, not WebP-only.</td></tr>
+    <tr><th>Responsive images</th><td><code>srcset</code>/<code>sizes</code> per image instead of one fixed-size asset per breakpoint.</td></tr>
+    <tr><th>Lazy loading</th><td><code>loading="lazy"</code> on every below-the-fold image — critical here since the entire site loads on first visit, with no separate page loads to spread the cost across.</td></tr>
+    <tr><th>Fonts</th><td>Self-hosted where practical, with <code>&lt;link rel="preload" as="font"&gt;</code> and <code>font-display: swap</code>.</td></tr>
+    <tr><th>Minification</th><td>First-party CSS/JS minified in production.</td></tr>
+  </table>
+
+  <div class="env-group-title">Analytics &amp; Tracking <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <table class="env-table">
+    <tr><th>Core analytics</th><td>GA4 (or equivalent) with conversion events wired to Book Now clicks, WhatsApp clicks, call clicks, and any form submits — not just page-view tracking (a one-page site has only one page view to track otherwise).</td></tr>
+    <tr><th>Scroll-depth tracking</th><td>Since there's only one page view, scroll-depth and section-visibility events are how you learn which sections visitors actually reach.</td></tr>
+    <tr><th>Behavior insight</th><td>A lightweight heatmap/session-replay tool (e.g. Microsoft Clarity) — especially valuable here to see where visitors stop scrolling.</td></tr>
+  </table>
+
+  <div class="env-group-title">PWA / Mobile <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <table class="env-table">
+    <tr><th>Manifest</th><td><code>manifest.json</code> with 192×192 and 512×512 icons for "Add to Home Screen" support.</td></tr>
+    <tr><th>iOS icon</th><td><code>apple-touch-icon</code> link for a proper iOS home-screen icon.</td></tr>
+    <tr><th>Theme color</th><td><code>&lt;meta name="theme-color"&gt;</code> for mobile browser chrome tinting.</td></tr>
+    <tr><th>Favicon</th><td>Standard <code>.ico</code>/<code>.png</code> favicon.</td></tr>
+  </table>
+
+  <div class="env-group-title">Internationalization <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <table class="env-table">
+    <tr><th>Language</th><td><code>lang</code> attribute set correctly; if language_options in Site Identity &amp; Navigation is used, a translated variant of the whole page per language.</td></tr>
+    <tr><th>Currency</th><td>A lightweight currency-display toggle alongside the base currency, if international guests are a meaningful audience.</td></tr>
+  </table>
+
+  <div class="env-group-title">Recommended Tech Baseline <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <table class="env-table">
+    <tr><th>Smooth-scroll nav</th><td>Native CSS <code>scroll-behavior: smooth</code> with <code>scroll-margin-top</code> on each section (to clear the sticky header) instead of a JS smooth-scroll library — this is the one-page site's equivalent of page-to-page navigation.</td></tr>
+    <tr><th>Carousels/galleries</th><td>CSS scroll-snap where possible; a single lightweight library (e.g. Splide/Swiper) if JS is required, instead of multiple overlapping legacy plugins.</td></tr>
+    <tr><th>Lightbox</th><td>One modern, lightweight lightbox library (e.g. GLightbox) rather than an older jQuery-dependent plugin.</td></tr>
+    <tr><th>Dependency footprint</th><td>Prefer a small number of modern, actively maintained libraries — especially important here since everything loads on the single first visit, with no later page loads to defer cost to.</td></tr>
+  </table>
+
+  <h3 class="subsection" id="env-per-page">Per-Section</h3>
+  <p class="note">Technical requirements specific to what that section does, grouped the same way as Sections &amp; Content Fields.</p>
+
+  <div class="env-group-title">Welcome / Hero Section <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Hero image loading</th><td><code>fetchpriority="high"</code> on the Hero Content's first image; it is the largest contentful paint on the entire page.</td></tr>
+    <tr><th>Structured data</th><td>The page's main <code>LodgingBusiness</code>/<code>Hotel</code> JSON-LD block belongs here if not injected elsewhere.</td></tr>
+  </table>
+
+  <div class="env-group-title">About Section <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <table class="env-table">
+    <tr><th>Structured data</th><td><code>Review</code>/<code>AggregateRating</code> JSON-LD if Reviews &amp; Ratings is shown here with real data.</td></tr>
+    <tr><th>Award logos</th><td>Award/certification logos served at a fixed small size with meaningful alt text, not full-resolution press-kit assets.</td></tr>
+  </table>
+
+  <div class="env-group-title">Offering Showcase <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Booking engine</th><td>Each Offering Card's "Book Now" action needs a working link to the external booking engine — confirm the integration before launch.</td></tr>
+    <tr><th>WhatsApp enquiry</th><td><code>wa.me</code> deep link with a pre-filled message, at minimum, if the business wants a lower-commitment contact option alongside booking.</td></tr>
+  </table>
+
+  <div class="env-group-title">Visual Gallery Section <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Image formats</th><td>WebP/AVIF with fallback is most impactful here, given this section is the page's most image-heavy.</td></tr>
+    <tr><th>Keyboard support</th><td>If photos open in a lightbox, it needs arrow-key navigation and a visible close control.</td></tr>
+  </table>
+
+  <div class="env-group-title">Location &amp; Contact Section <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Maps</th><td>Free Google Maps embed iframe is sufficient for most templates; Maps JavaScript API only if custom markers/styling are required.</td></tr>
+    <tr><th>Click-to-call/email</th><td><code>tel:</code> and <code>mailto:</code> links must be real, working links, not plain text styled to look clickable.</td></tr>
+    <tr><th>Structured data</th><td><code>FAQPage</code> schema if the Frequently Asked Questions block is used.</td></tr>
+  </table>
+
+</section>
+
+</main>
+
+<footer class="page-foot">
+  One-page website content schema — what content each section needs, its data types, and how it's used. Generic and template-agnostic; no business-specific names, visual design, or color values included.
+</footer>
+
+</body>
+</html>

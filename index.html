@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Website Content Schemas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fbf6f6;
+    --panel: #ffffff;
+    --panel-2: #f7ecec;
+    --ink: #2e1a1f;
+    --muted: #7a5a5f;
+    --line: #ead9dc;
+    --accent: #7a1f32;
+    --required: #7a1f32;
+    --optional: #9c5a68;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header.page-head {
+    padding: 72px 24px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  header.page-head .eyebrow {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--optional);
+    margin-bottom: 10px;
+  }
+  header.page-head h1 {
+    margin: 0 0 14px;
+    font-size: 2.4rem;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+  }
+  header.page-head p {
+    margin: 0 auto;
+    max-width: 640px;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+  }
+  main {
+    flex: 1;
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 720px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  a.card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(122, 31, 50, 0.1);
+    transform: translateY(-2px);
+  }
+  .card .tag {
+    display: inline-block;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--accent);
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  .card p {
+    margin: 0 0 18px;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .card .meta {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.82rem;
+    color: var(--optional);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .card .meta span::before {
+    content: "— ";
+    color: var(--line);
+  }
+  .card .meta span:first-child::before {
+    content: "";
+  }
+  .card .open {
+    margin-top: 20px;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .card .open::after {
+    content: " →";
+  }
+  footer.page-foot {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Content Schema Reference</div>
+  <h1>Hotel Website Content Schemas</h1>
+  <p>Template-agnostic content models for hotel/resort/camp-style websites — what content exists, what shape it takes, and how a website builder should use it, independent of any one visual design.</p>
+</header>
+
+<main>
+  <div class="cards">
+    <a class="card" href="multipage-static-reference.html">
+      <span class="tag">Multi-Page Site</span>
+      <h2>Multi-Page Website</h2>
+      <p>A full content model across Home, Category/Listing, Item Detail, About, Gallery, Contact, and optional pages like Experiences/Packages Hub, Policies, FAQ, and Awards — each page scoped by its own purpose and field set.</p>
+      <div class="meta">
+        <span>10 pages</span>
+        <span>Shared content blocks</span>
+        <span>Per-page environment tiers</span>
+      </div>
+      <div class="open">Open reference</div>
+    </a>
+
+    <a class="card" href="single-static-reference.html">
+      <span class="tag">One-Page Site</span>
+      <h2>One-Page Website</h2>
+      <p>The same schema vocabulary adapted for a single scrolling page — Welcome/Hero, About, Offering Showcase, Gallery, Amenities, Explore Nearby, Location &amp; Contact, plus optional Policies, FAQ, and Awards sections.</p>
+      <div class="meta">
+        <span>10 sections</span>
+        <span>Shared content blocks</span>
+        <span>Per-section environment tiers</span>
+      </div>
+      <div class="open">Open reference</div>
+    </a>
+  </div>
+</main>
+
+<footer class="page-foot">
+  Content-first, template-agnostic reference documents for a hotel website builder — no business-specific names, visual design, or layout decisions included.
+</footer>
+
+</body>
+</html>
