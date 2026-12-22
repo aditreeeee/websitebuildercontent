@@ -655,7 +655,27 @@
   </details>
 
   <details class="page">
-    <summary>2. About Section <span class="page-tier important">IMPORTANT</span></summary>
+    <summary>2. Booking Engine <span class="page-note">— embedded check-in/check-out widget</span> <span class="page-tier important">IMPORTANT</span></summary>
+    <div class="page-body">
+      <p class="page-purpose"><strong>Purpose:</strong> lets a visitor pick dates and submit a booking request right after the hero, before reading About — this is a fixed third-party embed, not a content field a business fills in.</p>
+      <p class="plain-summary"><span class="plain-label">In plain words:</span> a ready-made date-picker widget (check-in, check-out, "Book Online" button) is dropped in as-is; the only thing that changes per hotel is which booking system it submits to.</p>
+
+      <div class="block-title">Fixed Embed</div>
+      <div class="block-usage">Usage: the widget's markup, styling, and date-picker script are supplied complete and must not be redesigned or restyled; only the submission target is hotel-specific.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">booking_engine_url</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The hotel's own booking engine endpoint — set as the form's <code>action</code>. The only part of this embed that varies by hotel.</td><td class="field-plain">The web address the hotel's real booking system lives at.</td></tr>
+        <tr><td class="field-name">check_in_field</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Date input, fixed id/name (<code>checkIn</code>/<code>checkin</code>), paired with a date-picker script.</td><td class="field-plain">The "Check In" date box.</td></tr>
+        <tr><td class="field-name">check_out_field</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Date input, fixed id/name (<code>ch_out</code>/<code>checkout</code>), paired with a date-picker script.</td><td class="field-plain">The "Check Out" date box.</td></tr>
+        <tr><td class="field-name">nights_field</td><td class="field-type">number</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Hidden field, auto-calculated from the two dates on submit; not shown to the visitor.</td><td class="field-plain">Worked out automatically — not something anyone fills in.</td></tr>
+        <tr><td class="field-name">submit_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>"BOOK ONLINE" submit button; posts the form to booking_engine_url.</td><td class="field-plain">The button that sends the dates to the booking system.</td></tr>
+      </table>
+      <p class="note">Fixed resources this embed loads as-is (not editable per hotel): a jQuery UI datepicker stylesheet/script and a small validation script that checks the date format and computes nights before submit.</p>
+    </div>
+  </details>
+
+  <details class="page">
+    <summary>3. About Section <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> build trust by introducing who runs the business and why, before asking the visitor to look at offerings or book.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> add a few paragraphs telling the hotel's story — why it exists, its history, what makes it special. Nice to have but not required: a short standout quote line, a supporting photo, and a couple of real guest reviews.</p>
@@ -685,7 +705,7 @@
   </details>
 
   <details class="page">
-    <summary>3. Offering Showcase <span class="page-note">— e.g. Rooms, Services, Products</span> <span class="page-tier important">IMPORTANT</span></summary>
+    <summary>4. Offering Showcase <span class="page-note">— e.g. Rooms, Services, Products</span> <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> let a visitor see and choose between the business's main bookable offerings, without leaving the page.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> add a photo, name, and short description for each room type or offering to list, plus its price and a booking link. Nice to have but not required: occupancy details, amenity tags per room, and a "starting from" price.</p>
@@ -716,7 +736,7 @@
   </details>
 
   <details class="page">
-    <summary>4. Visual Gallery Section <span class="page-tier important">IMPORTANT</span></summary>
+    <summary>5. Visual Gallery Section <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> give visual proof of the place/experience through photos, as a standalone scroll section.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> add a batch of the best photos (rooms, grounds, food, experiences) for a gallery. Nice to have but not required: a short caption under each photo and category labels to group them.</p>
@@ -741,7 +761,7 @@
   </details>
 
   <details class="page">
-    <summary>5. Amenities / Services Grid <span class="page-tier important">IMPORTANT</span></summary>
+    <summary>6. Amenities / Services Grid <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> quickly communicate everything included or offered, without requiring the visitor to read long prose.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> add a simple list of what's included or available (e.g. Wi-Fi, pool, breakfast, parking) — one short label per item. An icon is picked automatically for each; no photos needed here.</p>
@@ -765,7 +785,7 @@
   </details>
 
   <details class="page">
-    <summary>6. Explore Nearby Section <span class="page-tier optional">OPTIONAL</span></summary>
+    <summary>7. Explore Nearby Section <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> for a location-based business, show what's around it — reassures visitors there's more to do than just stay on-site.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> this section is optional — only include it if there are real attractions nearby worth mentioning. If so, add a name, short description, and a photo for each place.</p>
@@ -792,7 +812,7 @@
   </details>
 
   <details class="page">
-    <summary>7. Location &amp; Contact Section <span class="page-note">— reused: see Shared Content Blocks → Location &amp; Contact Info</span> <span class="page-tier important">IMPORTANT</span></summary>
+    <summary>8. Location &amp; Contact Section <span class="page-note">— reused: see Shared Content Blocks → Location &amp; Contact Info</span> <span class="page-tier important">IMPORTANT</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> close the page with how to find and reach the business — the final content before the footer.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> add an address, phone number, and email — these are required and used across the whole site, not just here. Nice to have but not required: a short note on distance from a nearby city or landmark.</p>
@@ -810,7 +830,7 @@
   </details>
 
   <details class="page">
-    <summary>8. Policies Section <span class="page-note">— Terms &amp; Conditions, Cancellation, House Rules</span> <span class="page-tier optional">OPTIONAL</span></summary>
+    <summary>9. Policies Section <span class="page-note">— Terms &amp; Conditions, Cancellation, House Rules</span> <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> state every condition of staying, booking, or using the site in one place a visitor can check before booking, instead of burying them inside the offering descriptions.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> optional, but useful — add the general terms and conditions, the cancellation policy, and check-in/check-out times plus any house rules (e.g. no pets, no smoking) as a simple list.</p>
@@ -844,7 +864,7 @@
   </details>
 
   <details class="page">
-    <summary>9. FAQ Section <span class="page-tier optional">OPTIONAL</span></summary>
+    <summary>10. FAQ Section <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> answer common pre-booking questions in one place, reducing the number of enquiries that need a direct reply.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> optional — add a short list of questions guests often ask you, each with a one or two sentence answer (e.g. "Do you allow pets?").</p>
@@ -863,7 +883,7 @@
   </details>
 
   <details class="page">
-    <summary>10. Awards Section <span class="page-note">— Awards &amp; Certifications</span> <span class="page-tier optional">OPTIONAL</span></summary>
+    <summary>11. Awards Section <span class="page-note">— Awards &amp; Certifications</span> <span class="page-tier optional">OPTIONAL</span></summary>
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> present third-party recognition in full when there's enough of it to warrant more than a short strip within the About Section.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> optional — only if there are several awards or certifications worth showing. Add the name, issuer, year, and a logo/badge image for each.</p>
@@ -1032,7 +1052,15 @@
       </div>
 
       <div class="wf-block">
-        <span class="wf-num">2.</span>About Section<span class="wf-height">auto height</span>
+        <span class="wf-num">2.</span>Booking Engine<span class="wf-height">fixed embed, ~100px</span>
+        <div class="wf-regions">
+          <span class="wf-region wf-r-text">check_in_field + check_out_field</span>
+          <span class="wf-region wf-r-action">submit_action</span>
+        </div>
+      </div>
+
+      <div class="wf-block">
+        <span class="wf-num">3.</span>About Section<span class="wf-height">auto height</span>
         <div class="wf-cols wf-cols-2">
           <div class="wf-cell">story + pull_quote (text)</div>
           <div class="wf-cell">image + highlights (optional)</div>
@@ -1041,7 +1069,7 @@
       </div>
 
       <div class="wf-block">
-        <span class="wf-num">3.</span>Offering Showcase<span class="wf-height">card grid</span>
+        <span class="wf-num">4.</span>Offering Showcase<span class="wf-height">card grid</span>
         <div class="wf-regions"><span class="wf-region wf-r-text">heading + summary</span></div>
         <div class="wf-cols wf-cols-3">
           <div class="wf-cell">card: image, title, specs, price, book_now</div>
@@ -1051,7 +1079,7 @@
       </div>
 
       <div class="wf-block">
-        <span class="wf-num">4.</span>Visual Gallery Section<span class="wf-height">masonry/grid</span>
+        <span class="wf-num">5.</span>Visual Gallery Section<span class="wf-height">masonry/grid</span>
         <div class="wf-cols wf-cols-4">
           <div class="wf-cell">photo</div>
           <div class="wf-cell">photo</div>
@@ -1061,7 +1089,7 @@
       </div>
 
       <div class="wf-block">
-        <span class="wf-num">5.</span>Amenities / Services Grid<span class="wf-height">icon grid</span>
+        <span class="wf-num">6.</span>Amenities / Services Grid<span class="wf-height">icon grid</span>
         <div class="wf-cols wf-cols-4">
           <div class="wf-cell">icon + label</div>
           <div class="wf-cell">icon + label</div>
@@ -1071,7 +1099,7 @@
       </div>
 
       <div class="wf-block wf-optional">
-        <span class="wf-num">6.</span>Explore Nearby Section (optional)<span class="wf-height">card row</span>
+        <span class="wf-num">7.</span>Explore Nearby Section (optional)<span class="wf-height">card row</span>
         <div class="wf-cols wf-cols-3">
           <div class="wf-cell">category: title + places</div>
           <div class="wf-cell">category</div>
@@ -1080,7 +1108,7 @@
       </div>
 
       <div class="wf-block wf-reused">
-        <span class="wf-num">7.</span>Location &amp; Contact Section — reused: Location &amp; Contact Info<span class="wf-height">split</span>
+        <span class="wf-num">8.</span>Location &amp; Contact Section — reused: Location &amp; Contact Info<span class="wf-height">split</span>
         <div class="wf-cols wf-cols-2">
           <div class="wf-cell">map embed (1:1 or 4:3)</div>
           <div class="wf-cell">address, phone, email, travel_note</div>
@@ -1088,7 +1116,7 @@
       </div>
 
       <div class="wf-block wf-optional">
-        <span class="wf-num">8.</span>Policies Section (optional)<span class="wf-height">text, auto height</span>
+        <span class="wf-num">9.</span>Policies Section (optional)<span class="wf-height">text, auto height</span>
         <div class="wf-regions">
           <span class="wf-region wf-r-text">terms &amp; conditions</span>
           <span class="wf-region wf-r-text">cancellation policy</span>
@@ -1097,11 +1125,11 @@
       </div>
 
       <div class="wf-block wf-optional">
-        <span class="wf-num">9.</span>FAQ Section (optional)<span class="wf-height">accordion, auto height</span>
+        <span class="wf-num">10.</span>FAQ Section (optional)<span class="wf-height">accordion, auto height</span>
       </div>
 
       <div class="wf-block wf-optional">
-        <span class="wf-num">10.</span>Awards Section (optional)<span class="wf-height">logo row</span>
+        <span class="wf-num">11.</span>Awards Section (optional)<span class="wf-height">logo row</span>
       </div>
 
     </div>

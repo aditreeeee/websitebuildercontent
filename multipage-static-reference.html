@@ -732,6 +732,18 @@
         <tr><td class="field-name">primary_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The main action a visitor should take (booking page, booking engine, or contact).</td><td class="field-plain">The main button — usually "Book Now" — and where it sends people (booking page or booking engine link).</td></tr>
       </table>
 
+      <div class="block-title">Booking Engine <span class="block-note">— embedded check-in/check-out widget, shown right after the hero</span></div>
+      <div class="block-usage">Usage: a fixed third-party embed, not a content field a business fills in — the widget's markup, styling, and date-picker script are supplied complete; only the submission target is hotel-specific.</div>
+      <table class="field-table">
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
+        <tr><td class="field-name">booking_engine_url</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The hotel's own booking engine endpoint — set as the form's <code>action</code>. The only part of this embed that varies by hotel.</td><td class="field-plain">The web address the hotel's real booking system lives at.</td></tr>
+        <tr><td class="field-name">check_in_field</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Date input, fixed id/name (<code>checkIn</code>/<code>checkin</code>), paired with a date-picker script.</td><td class="field-plain">The "Check In" date box.</td></tr>
+        <tr><td class="field-name">check_out_field</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Date input, fixed id/name (<code>ch_out</code>/<code>checkout</code>), paired with a date-picker script.</td><td class="field-plain">The "Check Out" date box.</td></tr>
+        <tr><td class="field-name">nights_field</td><td class="field-type">number</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Hidden field, auto-calculated from the two dates on submit; not shown to the visitor.</td><td class="field-plain">Worked out automatically — not something anyone fills in.</td></tr>
+        <tr><td class="field-name">submit_action</td><td class="field-type">link</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>"BOOK ONLINE" submit button; posts the form to booking_engine_url.</td><td class="field-plain">The button that sends the dates to the booking system.</td></tr>
+      </table>
+      <p class="note">Fixed resources this embed loads as-is (not editable per hotel): a jQuery UI datepicker stylesheet/script and a small validation script that checks the date format and computes nights before submit.</p>
+
       <div class="block-title">About Summary</div>
       <div class="block-usage">Usage: a short preview of the business's story; links onward to the full About Page.</div>
       <table class="field-table">
@@ -1177,6 +1189,14 @@
                 <span class="wf-region wf-r-media">images (16:9 or full-bleed)</span>
                 <span class="wf-region wf-r-text">headline + summary</span>
                 <span class="wf-region wf-r-action">primary_action</span>
+              </div>
+            </div>
+
+            <div class="wf-block">
+              Booking Engine<span class="wf-height">fixed embed, ~100px</span>
+              <div class="wf-regions">
+                <span class="wf-region wf-r-text">check_in_field + check_out_field</span>
+                <span class="wf-region wf-r-action">submit_action</span>
               </div>
             </div>
 
