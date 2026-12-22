@@ -1013,7 +1013,6 @@
         <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
         <tr><td class="field-name">utility_email</td><td class="field-type">link</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Shown in the top strip, if present; mailto: link.</td><td class="field-plain">Email address, shown in a thin bar above the main menu.</td></tr>
         <tr><td class="field-name">utility_phone</td><td class="field-type">link</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Shown in the top strip, if present; tel: link. May duplicate primary_contact_phone below, or replace it there if the main nav row shouldn't repeat it.</td><td class="field-plain">Phone number, shown in that same thin bar.</td></tr>
-        <tr><td class="field-name">language_options</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If the site supports more than one language, the top strip carries the switcher.</td><td class="field-plain">If you want the site available in more than one language, list which ones — a switcher appears in the top strip.</td></tr>
       </table>
 
       <div class="block-title">Main Navigation Row</div>
@@ -1021,6 +1020,7 @@
         <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
         <tr><td class="field-name">business_name</td><td class="field-type">text</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Shown in the header and used in the page title/footer.</td><td class="field-plain">The hotel's name.</td></tr>
         <tr><td class="field-name">logo</td><td class="field-type">image</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If absent, the business name is shown as text instead.</td><td class="field-plain">Logo image. If absent, the hotel's name is shown as text instead.</td></tr>
+        <tr><td class="field-name">language_options</td><td class="field-type">list[text]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>If the site supports more than one language, the main nav row carries the switcher.</td><td class="field-plain">If you want the site available in more than one language, list which ones — a switcher appears in the main menu.</td></tr>
         <tr><td class="field-name">nav_pages</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>The fixed set of pages a visitor can navigate to directly.
           <table class="sub-table"><tr><th>Field</th><th>Type</th><th>Required</th></tr>
           <tr><td class="sub-name">label</td><td class="sub-type">text</td><td class="sub-req">required</td></tr>
@@ -1155,8 +1155,8 @@
   <div class="wf-page" style="max-width: 640px; margin: 0 auto 28px;">
     <div class="wf-page-label">Site-Wide Header <span class="wf-tier important">EVERY PAGE</span></div>
     <div class="wf-frame">
-      <div class="wf-block wf-shared">Top Utility Strip (shown only at page top; scrolls away, not sticky) — email/phone, language switcher (optional)</div>
-      <div class="wf-block wf-shared">Sticky Main Navigation Row — Logo / Business Name · Nav Links · Phone · Book Now</div>
+      <div class="wf-block wf-shared">Top Utility Strip (shown only at page top; scrolls away, not sticky) — email/phone</div>
+      <div class="wf-block wf-shared">Sticky Main Navigation Row — Logo / Business Name · Nav Links · Language (optional) · Phone · Book Now</div>
     </div>
     <div class="wf-page-label">Site-Wide Footer <span class="wf-tier important">EVERY PAGE</span></div>
     <div class="wf-frame">
@@ -1807,9 +1807,9 @@
       "fields": {
         "utility_email": { "type": "link", "required": false },
         "utility_phone": { "type": "link", "required": false },
-        "language_options": { "type": "list[text]", "required": false },
         "business_name": { "type": "text", "required": true },
         "logo": { "type": "image", "required": false },
+        "language_options": { "type": "list[text]", "required": false },
         "nav_pages": {
           "type": "list[object]", "required": true,
           "itemSchema": { "label": { "type": "text", "required": true }, "link": { "type": "link", "required": true } }
