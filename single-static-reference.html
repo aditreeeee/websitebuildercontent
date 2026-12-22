@@ -620,6 +620,7 @@
           <tr><td class="legend-code"><code>list[object]</code></td><td>A repeating group of fields (an array of cards/rows/items)</td><td>A repeating group, like several cards or rows, each with its own small set of details.</td></tr>
           <tr><td class="legend-code"><code>link</code></td><td>URL, internal anchor, tel:, mailto:, or wa.me</td><td>A web address, a phone number, an email, or a WhatsApp link.</td></tr>
           <tr><td class="legend-code"><code>date</code> / <code>number</code> / <code>price</code> / <code>boolean</code></td><td>Standard data types (boolean = on/off)</td><td>Exactly what they sound like (boolean = yes/no).</td></tr>
+          <tr><td class="legend-code"><code>reused</code></td><td>Not new data — the exact same fields and content as a block defined elsewhere, shown again in this spot.</td><td>Repeats information already entered elsewhere; nothing new to provide here.</td></tr>
         </table>
         <table class="legend-table">
           <tr><th>Tag</th><th>Technical meaning</th><th>In plain words</th></tr>
@@ -834,7 +835,7 @@
     <div class="page-body">
       <p class="page-purpose"><strong>Purpose:</strong> state every condition of staying, booking, or using the site in one place a visitor can check before booking, instead of burying them inside the offering descriptions.</p>
       <p class="plain-summary"><span class="plain-label">In plain words:</span> optional, but useful — add the general terms and conditions, the cancellation policy, and check-in/check-out times plus any house rules (e.g. no pets, no smoking) as a simple list.</p>
-      <p class="note">Only needed as its own section once there's enough policy content to warrant it. A business with minimal policies can instead state them briefly within the Offering Showcase section.</p>
+      <p class="note">Only needed as its own section once there's enough policy content to warrant it. A business with minimal policies can instead state them briefly within the Location &amp; Contact Section.</p>
 
       <div class="block-title">Terms &amp; Conditions</div>
       <div class="block-usage">Usage: the general legal terms covering use of the site and the booking relationship — distinct from the day-to-day House Rules below.</div>
@@ -1008,7 +1009,7 @@
         <tr><th>Field</th><th>Type</th><th>Required</th><th>Usage</th><th class="plain-th">In Plain Words</th></tr>
         <tr><td class="field-name">tagline</td><td class="field-type">text</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>Short positioning line under the business name.</td><td class="field-plain">A short line above the main heading, like a location or a quick tagline.</td></tr>
         <tr><td class="field-name">quick_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Same as nav_sections, reused — typically every section listed again as an in-page anchor.</td><td class="field-plain">Repeats the page menu in the footer; handled automatically.</td></tr>
-        <tr><td class="field-name">contact_info</td><td class="field-type">object</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Reuses Location &amp; Contact Info.</td><td class="field-plain">Repeats contact details in the footer; handled automatically.</td></tr>
+        <tr><td class="field-name">contact_info</td><td class="field-type">reused</td><td class="field-req"><span class="tag required">REQUIRED</span></td><td>Reuses Location &amp; Contact Info in full — same fields, same data, not a separate structure.</td><td class="field-plain">Repeats contact details in the footer; handled automatically.</td></tr>
         <tr><td class="field-name">social_links</td><td class="field-type">list[object]</td><td class="field-req"><span class="tag optional">OPTIONAL</span></td><td>
           <table class="sub-table"><tr><th>Field</th><th>Type</th><th>Required</th></tr>
           <tr><td class="sub-name">platform</td><td class="sub-type">text</td><td class="sub-req">required</td></tr>
