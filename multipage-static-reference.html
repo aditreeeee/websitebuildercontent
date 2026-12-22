@@ -99,7 +99,7 @@
   }
 
   section.block {
-    margin-bottom: 64px;
+    margin-bottom: 32px;
   }
   section.block > h2 {
     font-size: 1.6rem;
@@ -197,7 +197,7 @@
   details.page > summary .page-tier {
     margin-left: auto;
     font-family: ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     padding: 2px 9px;
@@ -304,7 +304,7 @@
   }
   table.sub-table th {
     font-weight: 600;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.02em;
     color: var(--muted);
@@ -346,7 +346,7 @@
     gap: 10px;
   }
   .tier-title .tier-chip {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     padding: 2px 9px;
@@ -454,7 +454,7 @@
     gap: 8px;
   }
   .wf-page-label span.wf-tier {
-    font-size: 0.62rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 4px;
@@ -548,13 +548,13 @@
     border: 1px dashed var(--line);
     border-radius: 4px;
     padding: 5px 7px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     color: var(--muted);
     text-align: center;
     background: var(--panel);
   }
   .wf-ratio {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     color: var(--muted);
     font-style: italic;
   }
@@ -1475,8 +1475,11 @@
 
   <div class="env-group-title">Home Page <span class="tier-chip important">IMPORTANT</span></div>
   <table class="env-table">
-    <tr><th>Structured data</th><td>The site's main <code>LodgingBusiness</code>/<code>Hotel</code> JSON-LD block belongs on this page if not injected site-wide.<span class="env-how">Same JSON-LD pattern as Meta Tags &amp; Crawling above, placed in this page's template only.</span></td></tr>
+    <tr><th>Structured data</th><td>The site's main <code>LodgingBusiness</code>/<code>Hotel</code> JSON-LD block belongs on this page if not already injected site-wide — emit it in exactly one of the two places, never both.<span class="env-how">Same JSON-LD pattern as Meta Tags &amp; Crawling above, placed in this page's template only.</span></td></tr>
     <tr><th>Hero image loading</th><td><code>fetchpriority="high"</code> on the Welcome Message's first image; it is the largest contentful paint on this page.<span class="env-how">One attribute on this page's first <code>&lt;img&gt;</code> only; never on images below it.</span></td></tr>
+    <tr><th>Booking Engine embed</th><td>Load the third-party booking widget's fixed scripts (date-picker stylesheet/script, validation script) without blocking initial render, and allowlist its domains in the page's CSP (script-src, style-src, connect-src, frame-src) so the form isn't silently broken by it.<span class="env-how">Defer the vendor's script tags where the vendor allows it; add its origins to the CSP directives above; never substitute a different date-picker library for this embed's fixed one.</span></td></tr>
+    <tr><th>Booking Engine mobile usability</th><td>Verify the embed's date fields and submit button work on narrow mobile viewports — no horizontal overflow, and input font size at least 16px so iOS doesn't auto-zoom on focus.<span class="env-how">Test at 320–375px width; bump any date input below 16px font-size.</span></td></tr>
+    <tr><th>Booking Engine fallback</th><td>A direct external booking URL as a visible fallback link, in case the embedded widget fails to load or is blocked by an ad blocker.<span class="env-how">A plain <code>&lt;a href&gt;</code> to booking_engine_url, shown near the embed, independent of the form itself.</span></td></tr>
     <tr><th>Reviews</th><td>If Reviews &amp; Ratings uses a live aggregator widget (Google/TripAdvisor) rather than static quotes, that integration lives here.<span class="env-how">Embed the provider's official widget script, scoped to this page's reviews block.</span></td></tr>
   </table>
 
@@ -1490,6 +1493,13 @@
   <table class="env-table">
     <tr><th>Booking engine</th><td>Each Offering Card's "Book Now" action needs a working link to the external booking engine or internal checkout flow, with live pricing/availability shown inline where possible — confirm the integration before launch.<span class="env-how">An <code>&lt;a href&gt;</code> per card pointing at the booking engine's deep link for that item; a server-side call or client-side fetch if live pricing is shown.</span></td></tr>
     <tr><th>Image loading</th><td><code>loading="lazy"</code> on every item image below the first screen; this page typically has the most images after Gallery.<span class="env-how">Default to lazy in the shared card partial; only the first visible card's image opts out.</span></td></tr>
+  </table>
+
+  <div class="env-group-title">Experiences / Packages Hub Page <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <p class="note">Only applies if this page exists — only needed once activities/packages outgrow the Home Page's preview block.</p>
+  <table class="env-table">
+    <tr><th>Card layout</th><td>Fixed aspect ratio on package/item thumbnails (explicit width/height) to prevent layout shift as images load.<span class="env-how">Same card partial pattern as Category/Listing Page, reused here.</span></td></tr>
+    <tr><th>Action links</th><td>Every package's and item's "inquire"/"book" action needs a working link — confirm each resolves before launch, same as Category/Listing Page's booking links.<span class="env-how">An <code>&lt;a href&gt;</code> per card pointing at the booking engine or inquiry form; no dead links.</span></td></tr>
   </table>
 
   <div class="env-group-title">Gallery Page <span class="tier-chip important">IMPORTANT</span></div>
@@ -1506,7 +1516,14 @@
     <tr><th>Spam protection</th><td>A honeypot field or invisible reCAPTCHA v3 on the Inquiry Form.<span class="env-how">A hidden input real users never fill in; reject the submission server-side if it's non-empty.</span></td></tr>
     <tr><th>Submission handling</th><td>A real server-side or serverless handler with a clear confirmation state for the submit_destination field — not reliance on an external popup alone.<span class="env-how">A form POST to a server endpoint or serverless function that emails the submission and returns a confirmation page/message.</span></td></tr>
     <tr><th>Maps</th><td>Free Google Maps embed iframe is sufficient for most templates; Maps JavaScript API only if custom markers/styling are required.<span class="env-how">A plain <code>&lt;iframe src="https://maps.google.com/maps?q=...&amp;output=embed"&gt;</code>, no API key needed.</span></td></tr>
-    <tr><th>Structured data</th><td><code>FAQPage</code> schema if the Frequently Asked Questions block is used.<span class="env-how">One JSON-LD block with a <code>mainEntity</code> array of Question/Answer pairs matching the faqs list.</span></td></tr>
+    <tr><th>Structured data</th><td><code>FAQPage</code> schema matching the exact visible Q&amp;A items, if the Frequently Asked Questions block is used on this page.<span class="env-how">One JSON-LD block with a <code>mainEntity</code> array of Question/Answer pairs matching the faqs list.</span></td></tr>
+    <tr><th>Accessible accordions</th><td>Semantic <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> elements or <code>aria-expanded</code> attributes for the FAQ block's collapsible answers.<span class="env-how">One <code>&lt;details&gt;</code> per Q&amp;A pair; no custom JS needed unless a non-native style is wanted.</span></td></tr>
+  </table>
+
+  <div class="env-group-title">Policies Page <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <table class="env-table">
+    <tr><th>Layout &amp; readability</th><td>Same single-column reading template as other long-text pages, with generous line-height and measure for a page that's mostly prose.<span class="env-how">Reuse the page template already used for About/long-copy pages; no new layout needed.</span></td></tr>
+    <tr><th>Anchor links</th><td>Anchor IDs on each policy subsection (e.g. Cancellation, House Rules) so footer or booking-flow links can jump straight to the relevant part.<span class="env-how">An <code>id</code> attribute on each subsection heading, linked via <code>#id</code> from the footer and from the Booking Engine's cancellation-terms link if one exists.</span></td></tr>
   </table>
 
 </section>

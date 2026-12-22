@@ -99,7 +99,7 @@
   }
 
   section.block {
-    margin-bottom: 64px;
+    margin-bottom: 32px;
   }
   section.block > h2 {
     font-size: 1.6rem;
@@ -197,7 +197,7 @@
   details.page > summary .page-tier {
     margin-left: auto;
     font-family: ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     padding: 2px 9px;
@@ -297,7 +297,7 @@
   }
   table.sub-table th {
     font-weight: 600;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.02em;
     color: var(--muted);
@@ -339,7 +339,7 @@
     gap: 10px;
   }
   .tier-title .tier-chip {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     padding: 2px 9px;
@@ -469,13 +469,13 @@
     border: 1px dashed var(--line);
     border-radius: 4px;
     padding: 5px 7px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     color: var(--muted);
     text-align: center;
     background: var(--panel);
   }
   .wf-ratio {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     color: var(--muted);
     font-style: italic;
   }
@@ -1233,7 +1233,15 @@
   <div class="env-group-title">Welcome / Hero Section <span class="tier-chip important">IMPORTANT</span></div>
   <table class="env-table">
     <tr><th>Hero image loading</th><td><code>fetchpriority="high"</code> on the Hero Content's first image; it is the largest contentful paint on the entire page.<span class="env-how">One attribute on the hero's first <code>&lt;img&gt;</code> only; never on images below it.</span></td></tr>
-    <tr><th>Structured data</th><td>The page's main <code>LodgingBusiness</code>/<code>Hotel</code> JSON-LD block belongs here if not injected elsewhere.<span class="env-how">Same JSON-LD pattern as Meta Tags &amp; Crawling above, placed near the hero markup.</span></td></tr>
+    <tr><th>Structured data</th><td>The page's main <code>LodgingBusiness</code>/<code>Hotel</code> JSON-LD block belongs here if not injected elsewhere — emit it in exactly one place, never both.<span class="env-how">Same JSON-LD pattern as Meta Tags &amp; Crawling above, placed near the hero markup.</span></td></tr>
+  </table>
+
+  <div class="env-group-title">Booking Engine Section <span class="tier-chip important">IMPORTANT</span></div>
+  <table class="env-table">
+    <tr><th>Third-party script loading</th><td>Load the booking widget's fixed scripts (date-picker stylesheet/script, validation script) without blocking initial render.<span class="env-how">Defer the vendor's script tags where the vendor allows it; never substitute a different date-picker library for this embed's fixed one.</span></td></tr>
+    <tr><th>CSP allowlisting</th><td>Allowlist the booking provider's domains in script-src, style-src, connect-src, and frame-src so the embed isn't silently broken by the page's CSP.<span class="env-how">Add the provider's origins to the CSP header/meta tag set in Security above.</span></td></tr>
+    <tr><th>Mobile usability</th><td>Verify the embed's date fields and submit button work on narrow mobile viewports — no horizontal overflow, and input font size at least 16px so iOS doesn't auto-zoom on focus.<span class="env-how">Test at 320–375px width; bump any date input below 16px font-size.</span></td></tr>
+    <tr><th>Fallback link</th><td>A direct external booking URL as a visible fallback, in case the embedded widget fails to load or is blocked by an ad blocker.<span class="env-how">A plain <code>&lt;a href&gt;</code> to booking_engine_url, shown near the embed, independent of the form itself.</span></td></tr>
   </table>
 
   <div class="env-group-title">About Section <span class="tier-chip nice">NICE TO HAVE</span></div>
@@ -1258,7 +1266,13 @@
   <table class="env-table">
     <tr><th>Maps</th><td>Free Google Maps embed iframe is sufficient for most templates; Maps JavaScript API only if custom markers/styling are required.<span class="env-how">A plain <code>&lt;iframe src="https://maps.google.com/maps?q=...&amp;output=embed"&gt;</code>, no API key needed.</span></td></tr>
     <tr><th>Click-to-call/email</th><td><code>tel:</code> and <code>mailto:</code> links must be real, working links, not plain text styled to look clickable.<span class="env-how"><code>&lt;a href="tel:+1..."&gt;</code> / <code>&lt;a href="mailto:..."&gt;</code>, never a styled <code>&lt;span&gt;</code>.</span></td></tr>
-    <tr><th>Structured data</th><td><code>FAQPage</code> schema if the Frequently Asked Questions block is used.<span class="env-how">One JSON-LD block with a <code>mainEntity</code> array of Question/Answer pairs matching the faqs list.</span></td></tr>
+    <tr><th>FAQ structured data</th><td><code>FAQPage</code> schema matching the exact visible Q&amp;A items — applies whether the FAQ list stays inline here or grows into its own standalone FAQ Section.<span class="env-how">One JSON-LD block with a <code>mainEntity</code> array of Question/Answer pairs matching the faqs list.</span></td></tr>
+    <tr><th>FAQ accessible accordions</th><td>Semantic <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> elements or <code>aria-expanded</code> attributes for the FAQ block's collapsible answers.<span class="env-how">One <code>&lt;details&gt;</code> per Q&amp;A pair; no custom JS needed unless a non-native style is wanted.</span></td></tr>
+  </table>
+
+  <div class="env-group-title">Policies Section <span class="tier-chip nice">NICE TO HAVE</span></div>
+  <table class="env-table">
+    <tr><th>Anchor links</th><td>Anchor IDs on each policy subsection (e.g. Cancellation, House Rules) so the footer or a booking-flow link can jump straight to the relevant part of this one-page site.<span class="env-how">An <code>id</code> attribute on each subsection heading, linked via <code>#id</code> from the footer.</span></td></tr>
   </table>
 
 </section>
