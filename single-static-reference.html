@@ -1284,5 +1284,354 @@
   One-page website content schema — what content each section needs, its data types, and how it's used. Generic and template-agnostic; no business-specific names, visual design, or color values included.
 </footer>
 
+
+<!-- Machine-readable schema for AI website builders. Not rendered; mirrors the human-readable content above. -->
+<script type="application/json" id="ai-build-schema">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Machine-readable companion to the human-readable document above. Not rendered. Mirrors the Sections & Content Fields, Shared Content Blocks, and Environment sections exactly; if this JSON and the HTML tables ever disagree, the HTML tables are the source of truth and this block should be corrected to match.",
+  "siteType": "single-page",
+  "fieldTypes": {
+    "text": { "jsonType": "string", "maxLengthHint": 120 },
+    "richtext": { "jsonType": "string", "format": "html-safe-subset" },
+    "image": { "jsonType": "string", "format": "uri", "mediaType": "image/*" },
+    "image[]": { "jsonType": "array", "items": { "format": "uri", "mediaType": "image/*" } },
+    "list[text]": { "jsonType": "array", "items": { "jsonType": "string" } },
+    "list[object]": { "jsonType": "array", "items": { "jsonType": "object" } },
+    "link": { "jsonType": "string", "format": "uri|tel|mailto|wa.me" },
+    "date": { "jsonType": "string", "format": "date" },
+    "number": { "jsonType": "number" },
+    "price": { "jsonType": "number", "minimum": 0 },
+    "boolean": { "jsonType": "boolean" },
+    "reused": { "jsonType": "object", "$comment": "Not new data; resolve against the referenced shared block's own schema instead of defining fields here." }
+  },
+  "sections": {
+    "hero": {
+      "order": 1,
+      "title": "Welcome / Hero Section",
+      "tier": "required",
+      "anchor": "#welcome-hero",
+      "fields": {
+        "tagline": { "type": "text", "required": false },
+        "headline": { "type": "text", "required": true },
+        "summary": { "type": "richtext", "required": false },
+        "images": { "type": "image[]", "required": true, "minItems": 1 },
+        "primary_action": { "type": "link", "required": true }
+      }
+    },
+    "booking_engine": {
+      "order": 2,
+      "title": "Booking Engine",
+      "tier": "required",
+      "anchor": "#booking-engine",
+      "kind": "fixed_embed",
+      "$comment": "Not business-editable content. Every field below is fixed by the vendor embed except booking_engine_url.",
+      "fields": {
+        "booking_engine_url": { "type": "link", "required": true, "editableByBusiness": true },
+        "check_in_field": { "type": "text", "required": true, "editableByBusiness": false },
+        "check_out_field": { "type": "text", "required": true, "editableByBusiness": false },
+        "nights_field": { "type": "number", "required": true, "editableByBusiness": false, "computed": true },
+        "submit_action": { "type": "link", "required": true, "editableByBusiness": false }
+      },
+      "fixedResources": [
+        "jQuery UI datepicker stylesheet",
+        "jQuery UI datepicker script",
+        "date-format and nights-calculation validation script"
+      ]
+    },
+    "about": {
+      "order": 3,
+      "title": "About Section",
+      "tier": "required",
+      "anchor": "#about",
+      "fields": {
+        "heading": { "type": "text", "required": false },
+        "story": { "type": "richtext", "required": true },
+        "pull_quote": { "type": "text", "required": false },
+        "image": { "type": "image", "required": false },
+        "group_1_title": { "type": "text", "required": false },
+        "group_1_items": { "type": "list[text]", "required": false },
+        "group_2_title": { "type": "text", "required": false },
+        "group_2_items": { "type": "list[text]", "required": false }
+      },
+      "includesSharedBlock": ["reviews_and_ratings"]
+    },
+    "offering_showcase": {
+      "order": 4,
+      "title": "Offering Showcase",
+      "tier": "required",
+      "anchor": "#offering-showcase",
+      "fields": {
+        "heading": { "type": "text", "required": true },
+        "summary": { "type": "text", "required": false },
+        "items": { "type": "list[object]", "required": true, "minItems": 1, "itemSchemaRef": "offering_card_list" },
+        "directions_note": { "type": "richtext", "required": false },
+        "weather_note": { "type": "text", "required": false },
+        "packing_list": { "type": "list[text]", "required": false }
+      }
+    },
+    "visual_gallery": {
+      "order": 5,
+      "title": "Visual Gallery Section",
+      "tier": "required",
+      "anchor": "#visual-gallery",
+      "fields": {
+        "heading": { "type": "text", "required": false },
+        "caption": { "type": "text", "required": false },
+        "photos": {
+          "type": "list[object]",
+          "required": true,
+          "minItems": 1,
+          "itemSchema": {
+            "image": { "type": "image", "required": true },
+            "caption": { "type": "text", "required": false }
+          }
+        }
+      }
+    },
+    "amenities_grid": {
+      "order": 6,
+      "title": "Amenities / Services Grid",
+      "tier": "required",
+      "anchor": "#amenities-grid",
+      "fields": {
+        "heading": { "type": "text", "required": false },
+        "summary": { "type": "text", "required": false },
+        "items": {
+          "type": "list[object]",
+          "required": true,
+          "minItems": 1,
+          "itemSchema": { "label": { "type": "text", "required": true } }
+        }
+      }
+    },
+    "explore_nearby": {
+      "order": 7,
+      "title": "Explore Nearby Section",
+      "tier": "conditional",
+      "anchor": "#explore-nearby",
+      "includeRule": {
+        "description": "Include only if the business's location is itself part of the appeal (resort, camp, destination hotel) and there are real, verifiable nearby attractions to list.",
+        "hardDefault": "Omit this section entirely if no genuine nearby-attraction content exists, rather than asking the business owner to fill it with generic placeholders."
+      },
+      "fields": {
+        "heading": { "type": "text", "required": false },
+        "context_line": { "type": "text", "required": false },
+        "categories": {
+          "type": "list[object]",
+          "required": true,
+          "requiredIf": "section_included",
+          "itemSchema": {
+            "title": { "type": "text", "required": true },
+            "places": { "type": "list[text]", "required": true }
+          }
+        }
+      }
+    },
+    "location_and_contact": {
+      "order": 8,
+      "title": "Location & Contact Section",
+      "tier": "required",
+      "anchor": "#location-and-contact",
+      "fields": {
+        "heading": { "type": "text", "required": false },
+        "travel_note": { "type": "text", "required": false }
+      },
+      "includesSharedBlock": ["location_and_contact_info"],
+      "includesOptionalSubBlock": {
+        "faq": {
+          "description": "The FAQ block defaults to living inline here.",
+          "promoteToStandaloneSectionRule": {
+            "threshold": "faqs.length > 6",
+            "action": "Promote to a standalone FAQ Section (order 10) once the FAQ list exceeds 6 question/answer pairs; keep inline here at or below that count.",
+            "fallbackDefault": "If item count is ambiguous or borderline, default to inline (do not create a standalone section)."
+          }
+        }
+      }
+    },
+    "policies": {
+      "order": 9,
+      "title": "Policies Section",
+      "tier": "conditional",
+      "anchor": "#policies",
+      "includeRule": {
+        "description": "Create as its own section once there is enough policy content to warrant it.",
+        "threshold": "count_of_nonempty_fields(terms_and_conditions, cancellation_policy, check_in, check_out, id_requirement, age_policy, pet_policy, smoking_policy) > 3",
+        "fallbackIfBelowThreshold": "State the populated fields briefly within the Location & Contact Section (location_and_contact) instead of creating this section."
+      },
+      "fields": {
+        "terms_and_conditions": { "type": "richtext", "required": false },
+        "cancellation_policy": { "type": "richtext", "required": false },
+        "check_in": { "type": "text", "required": false },
+        "check_out": { "type": "text", "required": false },
+        "id_requirement": { "type": "text", "required": false },
+        "age_policy": { "type": "text", "required": false },
+        "pet_policy": { "type": "text", "required": false },
+        "smoking_policy": { "type": "text", "required": false }
+      }
+    },
+    "faq": {
+      "order": 10,
+      "title": "FAQ Section",
+      "tier": "conditional",
+      "anchor": "#faq",
+      "$comment": "Standalone-section form of the FAQ block described under location_and_contact.includesOptionalSubBlock.faq. Both describe the same data; only one should render at a time, chosen by the threshold there.",
+      "fields": {
+        "faqs": {
+          "type": "list[object]",
+          "required": true,
+          "requiredIf": "section_included",
+          "minItems": 1,
+          "itemSchema": {
+            "question": { "type": "text", "required": true },
+            "answer": { "type": "richtext", "required": true }
+          }
+        }
+      }
+    },
+    "awards": {
+      "order": 11,
+      "title": "Awards Section",
+      "tier": "conditional",
+      "anchor": "#awards",
+      "includeRule": {
+        "description": "Create as its own section once there are enough awards/certifications to warrant more than a short strip in About.",
+        "threshold": "awards.length > 4",
+        "fallbackIfBelowThreshold": "Show the awards list directly within the About Section (about) or the Footer instead of creating this section."
+      },
+      "fields": {
+        "awards": {
+          "type": "list[object]",
+          "required": true,
+          "requiredIf": "section_included",
+          "minItems": 1,
+          "itemSchema": {
+            "title": { "type": "text", "required": true },
+            "issuer": { "type": "text", "required": false },
+            "year": { "type": "number", "required": false },
+            "logo": { "type": "image", "required": false }
+          }
+        }
+      }
+    }
+  },
+  "sharedBlocks": {
+    "site_identity_and_navigation": {
+      "usedBy": ["header", "footer"],
+      "fields": {
+        "utility_email": { "type": "link", "required": false },
+        "utility_phone": { "type": "link", "required": false },
+        "language_options": { "type": "list[text]", "required": false },
+        "business_name": { "type": "text", "required": true },
+        "logo": { "type": "image", "required": false },
+        "nav_sections": {
+          "type": "list[object]",
+          "required": true,
+          "itemSchema": {
+            "label": { "type": "text", "required": true },
+            "anchor": { "type": "link", "required": true }
+          }
+        },
+        "primary_contact_phone": { "type": "link", "required": true },
+        "primary_action": { "type": "link", "required": true }
+      }
+    },
+    "offering_card_list": {
+      "usedBy": ["offering_showcase"],
+      "fields": {
+        "title": { "type": "text", "required": true },
+        "images": { "type": "image[]", "required": true, "minItems": 1 },
+        "highlight_label": { "type": "text", "required": false },
+        "specs": {
+          "type": "list[object]", "required": false,
+          "itemSchema": { "label": { "type": "text", "required": true }, "value": { "type": "text", "required": true } }
+        },
+        "description": { "type": "richtext", "required": false },
+        "attributes": { "type": "list[text]", "required": false },
+        "rate_plans": {
+          "type": "list[object]", "required": false,
+          "itemSchema": { "label": { "type": "text", "required": true }, "price": { "type": "price", "required": false } }
+        },
+        "price": { "type": "price", "required": false },
+        "booking_action": { "type": "link", "required": true }
+      }
+    },
+    "location_and_contact_info": {
+      "usedBy": ["location_and_contact", "footer"],
+      "fields": {
+        "address": { "type": "text", "required": false },
+        "phone": { "type": "link", "required": true },
+        "email": { "type": "link", "required": true },
+        "map_location": { "type": "text", "required": false },
+        "distance_note": { "type": "text", "required": false }
+      }
+    },
+    "reviews_and_ratings": {
+      "usedBy": ["about"],
+      "fields": {
+        "aggregate_rating": { "type": "number", "required": false },
+        "rating_source": { "type": "text", "required": false },
+        "reviews": {
+          "type": "list[object]", "required": false,
+          "itemSchema": {
+            "rating": { "type": "number", "required": false },
+            "quote": { "type": "richtext", "required": true },
+            "author_name": { "type": "text", "required": true },
+            "source": { "type": "text", "required": false }
+          },
+          "integrityRule": "Every item must be a genuine, attributed review. Never generate a placeholder quote, name, or rating."
+        }
+      }
+    },
+    "footer_content": {
+      "usedBy": ["footer"],
+      "fields": {
+        "tagline": { "type": "text", "required": false },
+        "quick_links": { "type": "list[object]", "required": true, "$comment": "Must exactly equal site_identity_and_navigation.nav_sections — see crossReferenceRules." },
+        "contact_info": { "type": "reused", "required": true, "resolvesTo": "location_and_contact_info" },
+        "social_links": {
+          "type": "list[object]", "required": false,
+          "itemSchema": { "platform": { "type": "text", "required": true }, "url": { "type": "link", "required": true } }
+        },
+        "copyright_year": { "type": "number", "required": false, "default": "current_year" }
+      }
+    }
+  },
+  "crossReferenceRules": [
+    {
+      "rule": "nav_sections_completeness",
+      "description": "site_identity_and_navigation.nav_sections must contain exactly one entry per rendered section in sections{}, no more, no fewer, each pointing at that section's own anchor.",
+      "enforcement": "hard",
+      "onViolation": "Build is invalid; regenerate nav_sections from the final set of rendered sections before shipping."
+    },
+    {
+      "rule": "footer_quick_links_mirrors_nav",
+      "description": "footer_content.quick_links must be identical in content and order to site_identity_and_navigation.nav_sections.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "faq_single_rendering_location",
+      "description": "The FAQ content (faqs[]) must render in exactly one place: inline within location_and_contact, or as the standalone faq section — never both, selected by the threshold in sections.location_and_contact.includesOptionalSubBlock.faq.promoteToStandaloneSectionRule.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "policies_single_rendering_location",
+      "description": "Policy content must render in exactly one place: inline within location_and_contact, or as the standalone policies section — never both, selected by sections.policies.includeRule.threshold.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "awards_single_rendering_location",
+      "description": "Award/certification content must render in exactly one place: within about, within the footer, or as the standalone awards section — never more than one simultaneously, selected by sections.awards.includeRule.threshold.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "no_fabricated_proof",
+      "description": "aggregate_rating, reviews[], and awards[] must only ever contain real, verifiable data supplied by the business. If none is supplied, omit the corresponding block/section entirely rather than inventing a placeholder value.",
+      "enforcement": "hard"
+    }
+  ]
+}
+
+</script>
 </body>
 </html>

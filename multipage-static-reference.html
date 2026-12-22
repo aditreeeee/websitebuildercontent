@@ -1535,5 +1535,402 @@
   Multi-page website content schema — what content each page needs, its data types, and how it's used. Generic and template-agnostic; no business-specific names, visual design, or color values included.
 </footer>
 
+
+<!-- Machine-readable schema for AI website builders. Not rendered; mirrors the human-readable content above. -->
+<script type="application/json" id="ai-build-schema">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Machine-readable companion to the human-readable document above. Not rendered. Mirrors the Pages & Content Fields, Shared Content Blocks, and Environment sections exactly; if this JSON and the HTML tables ever disagree, the HTML tables are the source of truth and this block should be corrected to match.",
+  "siteType": "multi-page",
+  "fieldTypes": {
+    "text": { "jsonType": "string", "maxLengthHint": 120 },
+    "richtext": { "jsonType": "string", "format": "html-safe-subset" },
+    "image": { "jsonType": "string", "format": "uri", "mediaType": "image/*" },
+    "image[]": { "jsonType": "array", "items": { "format": "uri", "mediaType": "image/*" } },
+    "list[text]": { "jsonType": "array", "items": { "jsonType": "string" } },
+    "list[object]": { "jsonType": "array", "items": { "jsonType": "object" } },
+    "link": { "jsonType": "string", "format": "uri|tel|mailto|wa.me" },
+    "date": { "jsonType": "string", "format": "date" },
+    "number": { "jsonType": "number" },
+    "price": { "jsonType": "number", "minimum": 0 },
+    "boolean": { "jsonType": "boolean" },
+    "reused": { "jsonType": "object", "$comment": "Not new data; resolve against the referenced shared block's own schema instead of defining fields here." }
+  },
+  "pages": {
+    "home": {
+      "title": "Home Page",
+      "tier": "required",
+      "route": "/",
+      "blocks": {
+        "welcome_message": {
+          "fields": {
+            "tagline": { "type": "text", "required": false },
+            "headline": { "type": "text", "required": true },
+            "summary": { "type": "richtext", "required": false },
+            "images": { "type": "image[]", "required": true, "minItems": 1 },
+            "primary_action": { "type": "link", "required": true }
+          }
+        },
+        "booking_engine": {
+          "kind": "fixed_embed",
+          "$comment": "Not business-editable content. Every field below is fixed by the vendor embed except booking_engine_url.",
+          "fields": {
+            "booking_engine_url": { "type": "link", "required": true, "editableByBusiness": true },
+            "check_in_field": { "type": "text", "required": true, "editableByBusiness": false },
+            "check_out_field": { "type": "text", "required": true, "editableByBusiness": false },
+            "nights_field": { "type": "number", "required": true, "editableByBusiness": false, "computed": true },
+            "submit_action": { "type": "link", "required": true, "editableByBusiness": false }
+          },
+          "fixedResources": [
+            "jQuery UI datepicker stylesheet",
+            "jQuery UI datepicker script",
+            "date-format and nights-calculation validation script"
+          ]
+        },
+        "about_summary": {
+          "fields": {
+            "heading": { "type": "text", "required": false },
+            "body": { "type": "richtext", "required": true },
+            "image": { "type": "image", "required": false },
+            "highlights": { "type": "list[text]", "required": false },
+            "link_to_about": { "type": "link", "required": false }
+          }
+        },
+        "offering_preview": {
+          "fields": {
+            "heading": { "type": "text", "required": false },
+            "items": { "type": "list[object]", "required": true, "minItems": 1, "itemSchemaRef": "offering_card_list", "maxItemsHint": 6 },
+            "link_to_full_list": { "type": "link", "required": false }
+          }
+        },
+        "activity_experience_preview": {
+          "tier": "conditional",
+          "includeRule": { "description": "Omit entirely if the business has no distinct activities/experiences to offer." },
+          "fields": {
+            "heading": { "type": "text", "required": false },
+            "items": { "type": "list[object]", "required": false, "itemSchemaRef": "activity_card_list" }
+          }
+        },
+        "gallery_preview": {
+          "tier": "optional",
+          "fields": {
+            "images": { "type": "image[]", "required": false },
+            "link_to_gallery": { "type": "link", "required": false }
+          }
+        },
+        "guest_reviews": { "includesSharedBlock": "reviews_and_ratings" },
+        "closing_cta": {
+          "fields": {
+            "heading": { "type": "text", "required": false },
+            "body": { "type": "richtext", "required": false },
+            "primary_action": { "type": "link", "required": true }
+          }
+        },
+        "location_summary": { "includesSharedBlock": "location_and_contact_info" }
+      }
+    },
+    "category_listing": {
+      "title": "Category / Listing Page",
+      "tier": "required",
+      "route": "/rooms-or-equivalent",
+      "blocks": {
+        "page_introduction": { "includesSharedBlock": "page_introduction_banner" },
+        "item_entries": {
+          "fields": {
+            "items": { "type": "list[object]", "required": true, "minItems": 1, "itemSchemaRef": "offering_card_list", "$comment": "Each item uses the full Offering Card List schema since there is no separate detail page." }
+          }
+        }
+      }
+    },
+    "experiences_packages_hub": {
+      "title": "Experiences / Packages Hub Page",
+      "tier": "conditional",
+      "route": "/experiences-or-equivalent",
+      "includeRule": {
+        "description": "Create once activities/packages outgrow the Home Page's Activity/Experience Preview block.",
+        "threshold": "count(packages) + count(a_la_carte_items) > 6",
+        "fallbackIfBelowThreshold": "Skip this page entirely; keep everything in the Home Page's activity_experience_preview block."
+      },
+      "blocks": {
+        "page_introduction": { "includesSharedBlock": "page_introduction_banner" },
+        "packages": {
+          "fields": {
+            "packages": {
+              "type": "list[object]", "required": true, "minItems": 1,
+              "itemSchema": {
+                "image": { "type": "image", "required": false },
+                "category": { "type": "text", "required": false },
+                "title": { "type": "text", "required": true },
+                "highlights": { "type": "list[text]", "required": false },
+                "inclusions": { "type": "list[text]", "required": false },
+                "starting_price": { "type": "price", "required": false },
+                "action": { "type": "link", "required": true }
+              }
+            }
+          }
+        },
+        "a_la_carte_items": {
+          "fields": {
+            "items": { "type": "list[object]", "required": false, "itemSchemaRef": "activity_card_list", "extraFields": { "timing": { "type": "text", "required": false }, "add_on": { "type": "boolean", "required": false } } }
+          }
+        }
+      }
+    },
+    "about": {
+      "title": "About Page",
+      "tier": "required",
+      "route": "/about",
+      "blocks": {
+        "page_introduction": { "includesSharedBlock": "page_introduction_banner" },
+        "our_story": {
+          "fields": {
+            "image": { "type": "image", "required": false },
+            "story": { "type": "richtext", "required": true }
+          }
+        },
+        "values": {
+          "tier": "optional",
+          "fields": {
+            "values": { "type": "list[object]", "required": false, "itemSchema": { "title": { "type": "text", "required": true }, "description": { "type": "text", "required": false } } }
+          }
+        },
+        "team": {
+          "tier": "optional",
+          "fields": { "roles": { "type": "list[text]", "required": false } }
+        },
+        "awards_and_certifications": {
+          "tier": "optional",
+          "fields": {
+            "awards": {
+              "type": "list[object]", "required": false, "minItems": 1,
+              "itemSchema": {
+                "title": { "type": "text", "required": true },
+                "issuer": { "type": "text", "required": false },
+                "year": { "type": "number", "required": false },
+                "logo": { "type": "image", "required": false }
+              }
+            }
+          }
+        },
+        "guest_reviews": { "includesSharedBlock": "reviews_and_ratings" },
+        "closing_prompt": {
+          "fields": {
+            "prompt": { "type": "text", "required": false },
+            "action": { "type": "link", "required": true }
+          }
+        }
+      }
+    },
+    "gallery": {
+      "title": "Gallery Page",
+      "tier": "required",
+      "route": "/gallery",
+      "blocks": {
+        "photos": {
+          "fields": {
+            "photos": {
+              "type": "list[object]", "required": true, "minItems": 1,
+              "itemSchema": {
+                "image": { "type": "image", "required": true },
+                "caption": { "type": "text", "required": false },
+                "category": { "type": "text", "required": false }
+              },
+              "categoryGroupingRule": {
+                "description": "Group/filter by category only once the photo library is large.",
+                "threshold": "photos.length > 24",
+                "fallbackIfBelowThreshold": "Show as one flat set with no category filter."
+              }
+            }
+          }
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact Page",
+      "tier": "required",
+      "route": "/contact",
+      "blocks": {
+        "contact_methods": { "includesSharedBlock": "location_and_contact_info" },
+        "inquiry_form": {
+          "tier": "conditional",
+          "includeRule": { "description": "Do not assume this exists. Many businesses route every enquiry through phone/WhatsApp/email links or an external hosted form instead. Confirm with the business before building a native form." },
+          "fields": {
+            "fields_collected": { "type": "list[text]", "required": true, "requiredIf": "block_included" },
+            "inquiry_types": { "type": "list[text]", "required": false },
+            "submit_destination": { "type": "text", "required": true, "requiredIf": "block_included" }
+          }
+        },
+        "directions_note": {
+          "tier": "optional",
+          "fields": { "directions": { "type": "richtext", "required": false } }
+        },
+        "frequently_asked_questions": {
+          "tier": "conditional",
+          "fields": {
+            "faqs": {
+              "type": "list[object]", "required": false, "minItems": 1,
+              "itemSchema": { "question": { "type": "text", "required": true }, "answer": { "type": "richtext", "required": true } }
+            }
+          }
+        }
+      }
+    },
+    "policies": {
+      "title": "Policies Page",
+      "tier": "conditional",
+      "route": "/policies",
+      "includeRule": {
+        "description": "Create as its own page once there is enough policy content to warrant it.",
+        "threshold": "count_of_nonempty_fields(terms_and_conditions, cancellation_policy, check_in, check_out, id_requirement, age_policy, pet_policy, smoking_policy) > 3",
+        "fallbackIfBelowThreshold": "State the populated fields briefly inline on the Contact Page (contact) instead of creating this page."
+      },
+      "blocks": {
+        "terms_and_conditions": { "fields": { "terms_and_conditions": { "type": "richtext", "required": false } } },
+        "cancellation_policy": { "fields": { "cancellation_policy": { "type": "richtext", "required": false } } },
+        "house_rules": {
+          "$comment": "Page-level content, stated once on this page because a property typically has one rule set rather than per-room variations. Not a Shared Content Block.",
+          "fields": {
+            "check_in": { "type": "text", "required": false },
+            "check_out": { "type": "text", "required": false },
+            "id_requirement": { "type": "text", "required": false },
+            "age_policy": { "type": "text", "required": false },
+            "pet_policy": { "type": "text", "required": false },
+            "smoking_policy": { "type": "text", "required": false }
+          }
+        }
+      }
+    }
+  },
+  "sharedBlocks": {
+    "site_identity_and_navigation": {
+      "usedBy": ["header_every_page", "footer_every_page"],
+      "fields": {
+        "utility_email": { "type": "link", "required": false },
+        "utility_phone": { "type": "link", "required": false },
+        "language_options": { "type": "list[text]", "required": false },
+        "business_name": { "type": "text", "required": true },
+        "logo": { "type": "image", "required": false },
+        "nav_pages": {
+          "type": "list[object]", "required": true,
+          "itemSchema": { "label": { "type": "text", "required": true }, "link": { "type": "link", "required": true } }
+        },
+        "primary_contact_phone": { "type": "link", "required": true },
+        "primary_action": { "type": "link", "required": true }
+      }
+    },
+    "page_introduction_banner": {
+      "usedBy": ["every page except home"],
+      "fields": {
+        "eyebrow": { "type": "text", "required": false },
+        "title": { "type": "text", "required": true },
+        "subtitle": { "type": "text", "required": false },
+        "image": { "type": "image", "required": false }
+      }
+    },
+    "offering_card_list": {
+      "usedBy": ["home", "category_listing"],
+      "fields": {
+        "title": { "type": "text", "required": true },
+        "image": { "type": "image", "required": true },
+        "highlight_label": { "type": "text", "required": false },
+        "specs": {
+          "type": "list[object]", "required": false,
+          "itemSchema": { "label": { "type": "text", "required": true }, "value": { "type": "text", "required": true } }
+        },
+        "description": { "type": "richtext", "required": false },
+        "inclusions": { "type": "list[text]", "required": false },
+        "rate_plans": {
+          "type": "list[object]", "required": false,
+          "itemSchema": { "label": { "type": "text", "required": true }, "price": { "type": "price", "required": false } }
+        },
+        "booking_action": { "type": "link", "required": true }
+      }
+    },
+    "activity_card_list": {
+      "usedBy": ["home", "experiences_packages_hub"],
+      "fields": {
+        "title": { "type": "text", "required": true },
+        "image": { "type": "image", "required": false },
+        "description": { "type": "text", "required": false },
+        "link": { "type": "link", "required": true }
+      }
+    },
+    "location_and_contact_info": {
+      "usedBy": ["home", "contact", "footer_every_page"],
+      "fields": {
+        "address": { "type": "text", "required": false },
+        "phone": { "type": "link", "required": true },
+        "whatsapp": { "type": "link", "required": false },
+        "email": { "type": "link", "required": true },
+        "map_location": { "type": "text", "required": false }
+      }
+    },
+    "reviews_and_ratings": {
+      "usedBy": ["home", "about"],
+      "fields": {
+        "aggregate_rating": { "type": "number", "required": false },
+        "rating_source": { "type": "text", "required": false },
+        "reviews": {
+          "type": "list[object]", "required": false,
+          "itemSchema": {
+            "rating": { "type": "number", "required": false },
+            "quote": { "type": "richtext", "required": true },
+            "author_name": { "type": "text", "required": true },
+            "source": { "type": "text", "required": false }
+          },
+          "integrityRule": "Every item must be a genuine, attributed review. Never generate a placeholder quote, name, or rating."
+        }
+      }
+    },
+    "footer_content": {
+      "usedBy": ["footer_every_page"],
+      "fields": {
+        "tagline": { "type": "text", "required": false },
+        "quick_links": { "type": "list[object]", "required": true, "$comment": "Must exactly equal site_identity_and_navigation.nav_pages — see crossReferenceRules." },
+        "contact_info": { "type": "reused", "required": true, "resolvesTo": "location_and_contact_info" },
+        "social_links": {
+          "type": "list[object]", "required": false,
+          "itemSchema": { "platform": { "type": "text", "required": true }, "url": { "type": "link", "required": true } }
+        },
+        "copyright_year": { "type": "number", "required": false, "default": "current_year" }
+      }
+    }
+  },
+  "crossReferenceRules": [
+    {
+      "rule": "nav_pages_completeness",
+      "description": "site_identity_and_navigation.nav_pages must contain exactly one entry per page actually built in pages{} that is included per its own includeRule/threshold, no more, no fewer, each pointing at that page's own route.",
+      "enforcement": "hard",
+      "onViolation": "Build is invalid; regenerate nav_pages from the final set of built pages before shipping."
+    },
+    {
+      "rule": "footer_quick_links_mirrors_nav",
+      "description": "footer_content.quick_links must be identical in content and order to site_identity_and_navigation.nav_pages.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "experiences_hub_single_rendering_location",
+      "description": "Activity/package content must render in exactly one place: within the Home Page's activity_experience_preview block, or as the standalone experiences_packages_hub page — never duplicated in full in both, selected by pages.experiences_packages_hub.includeRule.threshold.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "faq_lives_on_contact_page_only",
+      "description": "FAQ content (faqs[]) belongs to the Contact Page's frequently_asked_questions block. It is not part of the Policies Page in this site type.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "policies_single_rendering_location",
+      "description": "Policy content must render in exactly one place: inline on the Contact Page, or as the standalone policies page — never both, selected by pages.policies.includeRule.threshold.",
+      "enforcement": "hard"
+    },
+    {
+      "rule": "no_fabricated_proof",
+      "description": "aggregate_rating, reviews[], and awards[] must only ever contain real, verifiable data supplied by the business. If none is supplied, omit the corresponding block entirely rather than inventing a placeholder value.",
+      "enforcement": "hard"
+    }
+  ]
+}
+
+</script>
 </body>
 </html>
